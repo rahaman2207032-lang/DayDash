@@ -1,6 +1,7 @@
 @php
     $dashboardDate = request('date');
     $dashboardSort = request('sort', 'priority');
+    $dashboardSearch = request('search');
     $dashboardCategory = request('category');
     $dashboardSetupCategory = request('setup_category');
 @endphp
@@ -8,6 +9,7 @@
 <div
     x-data="{
         initialDate: @js($dashboardDate),
+        dashboardSearch: @js($dashboardSearch),
         currentDate: null,
         selectedDate: null,
 
@@ -39,6 +41,10 @@
             const url = new URL('{{ route('dashboard') }}');
             url.searchParams.set('date', this.formatLocalDate(date));
             url.searchParams.set('sort', '{{ $dashboardSort }}');
+
+            if (this.dashboardSearch) {
+                url.searchParams.set('search', this.dashboardSearch);
+            }
 
             @if ($dashboardCategory)
                 url.searchParams.set('category', '{{ $dashboardCategory }}');
