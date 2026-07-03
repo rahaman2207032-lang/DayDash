@@ -1,5 +1,5 @@
 @props([
-'completed' => false
+    'task'
 ])
 
 <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-5">
@@ -9,25 +9,31 @@
         <div class="flex items-start gap-4">
 
             <!-- Checkbox -->
-            <input
-                type="checkbox"
-                {{ $completed ? 'checked' : '' }}
-                class="mt-1 w-5 h-5 rounded text-primary focus:ring-primary">
+            <form action="{{ route('tasks.toggle', $task) }}" method="POST" class="mt-1">
+                @csrf
+                @method('PATCH')
+
+                <input
+                    type="checkbox"
+                    {{ $task->state === 'completed' ? 'checked' : '' }}
+                    onchange="this.form.submit()"
+                    class="w-5 h-5 rounded text-primary focus:ring-primary">
+            </form>
 
             <div>
 
                 <!-- Title -->
                 <h3 class="text-lg font-bold
-                    {{ $completed ? 'line-through text-gray-400 dark:text-gray-500' : '' }}">
+                    {{ $task->state === 'completed' ? 'line-through text-gray-400 dark:text-gray-500' : '' }}">
 
-                    DEMO
+                    {{ $task->title }}
 
                 </h3>
 
                 <!-- Description -->
                 <p class="text-gray-500 mt-1">
 
-                    Description
+                    {{ $task->description ?? 'No description provided.' }}
 
                 </p>
 
@@ -71,15 +77,15 @@
     <div class="flex gap-3 mt-5">
 
         <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-sm">
-            Priority
+            {{ ucfirst($task->priority) }}
         </span>
 
         <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-sm">
-            Date
+            {{ \Illuminate\Support\Carbon::parse($task->{'due date'})->format('M d, Y') }}
         </span>
 
         <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm">
-            Category
+            {{ $task->category }}
         </span>
 
     </div>
