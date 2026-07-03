@@ -4,65 +4,93 @@
 
 @section('content')
 
-<div x-data="{ openTaskModal: false }" class="space-y-6">
+<div x-data="{ 
+        openTaskModal: false,
+        openEditModal: false,
+        openDeleteModal: false,
+        tab: 'pending' }" class="space-y-6">
 
-  {{-- Calendar --}}
-  @include('components.calendar')
+    {{-- Calendar --}}
+    @include('components.calendar')
 
-  <!-- Top Bar -->
-  <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+    <!-- Top Bar -->
+    <div class="flex flex-col md:flex-row justify-between items-center gap-4">
 
-    <!-- Tabs -->
-    <div class="flex rounded-xl overflow-hidden border border-gray-200 dark:border-zinc-800">
+        <!-- Tabs -->
+        <!-- Tabs -->
+        <div class="flex items-center rounded-xl bg-gray-100 dark:bg-zinc-800 p-1">
 
-      <button
-        class="px-6 py-3 bg-primary text-white font-medium">
+            <button
+                @click="tab = 'pending'"
+                :class="tab === 'pending'
+            ? 'bg-white dark:bg-zinc-900 shadow text-primary'
+            : 'text-gray-500 hover:text-primary'"
+                class="px-6 py-2 rounded-lg font-medium transition-all duration-200">
 
-        Pending
+                Pending
 
-      </button>
+            </button>
 
-      <button
-        class="px-6 py-3 bg-white dark:bg-zinc-900 hover:bg-gray-100 dark:hover:bg-zinc-800">
+            <button
+                @click="tab = 'completed'"
+                :class="tab === 'completed'
+            ? 'bg-white dark:bg-zinc-900 shadow text-primary'
+            : 'text-gray-500 hover:text-primary'"
+                class="px-6 py-2 rounded-lg font-medium transition-all duration-200">
 
-        Completed
+                Completed
 
-      </button>
+            </button>
+
+        </div>
+
+        <!-- Right Side -->
+        <div class="flex gap-3">
+
+            <!-- Sort -->
+            <select
+                class="rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4">
+
+                <option>Sort</option>
+
+            </select>
+
+            <!-- Add Task -->
+            <button
+                @click="openTaskModal = true"
+                class="bg-primary text-white px-6 py-3 rounded-xl hover:opacity-90 transition">
+
+                + Add Task
+
+            </button>
+
+        </div>
 
     </div>
 
-    <!-- Right Side -->
-    <div class="flex gap-3">
+    <!-- Task List -->
+    <!-- Pending -->
+    <div
+        x-show="tab === 'pending'"
+        class="grid lg:grid-cols-1 gap-6">
 
-      <!-- Sort -->
-      <select
-        class="rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4">
+        @include('components.task-card')
 
-        <option>Sort</option>
-
-      </select>
-
-      <!-- Add Task -->
-      <button
-        @click="openTaskModal = true"
-        class="bg-primary text-white px-6 py-3 rounded-xl hover:opacity-90 transition">
-
-        + Add Task
-
-      </button>
 
     </div>
 
-  </div>
+    <!-- Completed -->
+    <div
+        x-show="tab === 'completed'"
+        class="grid lg:grid-cols-1 gap-6">
 
-  <!-- Task List -->
-  <div class="grid lg:grid-cols-2 gap-6">
+        @include('components.task-card', ['completed' => true])
 
-    @include('components.task-card')
+    </div>
 
-  </div>
-
-  @include('components.task-modal')
+    @include('components.task-modal')
+    @include('components.edit-task-modal')
+    @include('components.delete-task-modal')
 
 </div>
 
