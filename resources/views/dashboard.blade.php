@@ -68,9 +68,26 @@
 
             <!-- Sort -->
             <select
-                class="rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-4">
+                class=" cursor-pointer rounded-xl border border-gray-300 dark:border-zinc-700
+           bg-white dark:bg-zinc-900
+           px-4 py-3
+           focus:outline-none
+           focus:ring-2
+           focus:ring-primary">
 
-                <option>Sort</option>
+                <option selected disabled>Sort By</option>
+
+                <option>Due Date</option>
+
+                <option>Priority</option>
+
+                <option>Title (A-Z)</option>
+
+                <option>Title (Z-A)</option>
+
+                <option>Newest First</option>
+
+                <option>Oldest First</option>
 
             </select>
 
@@ -94,11 +111,11 @@
         class="grid lg:grid-cols-1 gap-6">
 
         @forelse ($pendingTasks as $task)
-            @include('components.task-card', ['task' => $task])
+        @include('components.task-card', ['task' => $task])
         @empty
-            <div class="rounded-2xl border border-dashed border-gray-300 dark:border-zinc-700 p-6 text-gray-500">
-                No pending tasks found.
-            </div>
+        <div class="rounded-2xl border border-dashed border-gray-300 dark:border-zinc-700 p-6 text-gray-500">
+            No pending tasks found.
+        </div>
         @endforelse
 
 
@@ -110,11 +127,11 @@
         class="grid lg:grid-cols-1 gap-6">
 
         @forelse ($completedTasks as $task)
-            @include('components.task-card', ['task' => $task])
+        @include('components.task-card', ['task' => $task])
         @empty
-            <div class="rounded-2xl border border-dashed border-gray-300 dark:border-zinc-700 p-6 text-gray-500">
-                No completed tasks found.
-            </div>
+        <div class="rounded-2xl border border-dashed border-gray-300 dark:border-zinc-700 p-6 text-gray-500">
+            No completed tasks found.
+        </div>
         @endforelse
 
     </div>
