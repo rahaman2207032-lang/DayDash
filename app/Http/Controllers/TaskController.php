@@ -16,6 +16,7 @@ class TaskController extends Controller
 
         Task::create($taskData + [
             'user_id' => Auth::id(),
+            'user_name' => Auth::user()?->name,
             'state' => 'pending',
         ]);
 
@@ -78,6 +79,6 @@ class TaskController extends Controller
 
     private function ensureTaskOwnership(Task $task): void
     {
-        abort_unless($task->user_id === Auth::id(), 403);
+        abort_unless($task->user_name === Auth::user()?->name, 403);
     }
 }

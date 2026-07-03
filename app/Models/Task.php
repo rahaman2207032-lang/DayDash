@@ -14,6 +14,7 @@ class Task extends Model
     {
         static::creating(function (Task $task): void {
             $task->user_id ??= Auth::id();
+            $task->user_name ??= Auth::user()?->name;
         });
     }
 
@@ -26,6 +27,7 @@ class Task extends Model
         'priority',
         'category',
         'user_id',
+        'user_name',
         'state',
     ];
 

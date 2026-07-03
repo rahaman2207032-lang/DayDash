@@ -1,7 +1,55 @@
+@php
+    $dashboardDate = request('date');
+    $dashboardSort = request('sort', 'priority');
+    $dashboardCategory = request('category');
+    $dashboardSetupCategory = request('setup_category');
+@endphp
+
 <div
     x-data="{
-        currentDate: new Date(),
-        selectedDate: new Date().toDateString(),
+        initialDate: @js($dashboardDate),
+        currentDate: null,
+        selectedDate: null,
+
+        init() {
+            if (this.initialDate) {
+                this.currentDate = this.parseLocalDate(this.initialDate);
+                this.selectedDate = this.initialDate;
+            } else {
+                this.currentDate = new Date();
+                this.selectedDate = this.formatLocalDate(this.currentDate);
+            }
+        },
+
+        parseLocalDate(dateString) {
+            const [year, month, day] = dateString.split('-').map(Number);
+
+            return new Date(year, month - 1, day);
+        },
+
+        formatLocalDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+
+            return `${year}-${month}-${day}`;
+        },
+
+        buildUrl(date) {
+            const url = new URL('{{ route('dashboard') }}');
+            url.searchParams.set('date', this.formatLocalDate(date));
+            url.searchParams.set('sort', '{{ $dashboardSort }}');
+
+            @if ($dashboardCategory)
+                url.searchParams.set('category', '{{ $dashboardCategory }}');
+            @endif
+
+            @if ($dashboardSetupCategory)
+                url.searchParams.set('setup_category', '{{ $dashboardSetupCategory }}');
+            @endif
+
+            return url.toString();
+        },
 
         getDates() {
             let dates = [];
@@ -84,8 +132,8 @@
                 :key="date.full.toDateString()">
 
                 <button
-                    @click="selectedDate = date.full.toDateString()"
-                    :class="selectedDate === date.full.toDateString()
+                    @click="selectedDate = formatLocalDate(date.full); window.location.href = buildUrl(date.full)"
+                    :class="selectedDate === formatLocalDate(date.full)
                         ? 'bg-primary text-white shadow-lg scale-105'
                         : 'bg-gray-100 dark:bg-zinc-800 hover:bg-primary hover:text-white'"
 

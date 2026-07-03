@@ -36,7 +36,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', function (Request $request) {
         $sort = $request->query('sort', 'priority');
+        $selectedDate = $request->query('date');
         $userId = Auth::id();
+        $userName = Auth::user()?->name;
 
         $categories = Category::query()
             ->where('user_id', $userId)
@@ -53,10 +55,17 @@ Route::middleware('auth')->group(function () {
             $setupCategory = $categories->firstWhere('id', $request->integer('setup_category'));
         }
 
-        $taskQuery = Task::query()->where('user_id', $userId);
+        $taskQuery = Task::query()->where('user_name', $userName);
 
         if ($selectedCategory) {
             $taskQuery->where('category', $selectedCategory->name);
+        }
+
+        if ($request->filled('date')) {
+            $taskQuery->where(function ($query) use ($selectedDate): void {
+                $query->whereDate('created_at', $selectedDate)
+                    ->orWhereDate('due date', $selectedDate);
+            });
         }
 
         match ($sort) {
@@ -77,7 +86,7 @@ Route::middleware('auth')->group(function () {
             'categories' => $categories,
             'selectedCategory' => $selectedCategory,
             'setupCategory' => $setupCategory,
-            'assignableTasks' => Task::query()->where('user_id', $userId)->orderBy('title')->get(),
+            'assignableTasks' => Task::query()->where('user_name', $userName)->orderBy('title')->get(),
         ]);
     })->name('dashboard');
 });

@@ -210,6 +210,7 @@ class TaskTest extends TestCase
                 'priority' => 'low',
                 'category' => 'Work',
                 'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
                 'state' => 'pending',
                 'created_at' => '2026-07-01 08:00:00',
                 'updated_at' => '2026-07-01 08:00:00',
@@ -221,6 +222,7 @@ class TaskTest extends TestCase
                 'priority' => 'low',
                 'category' => 'Work',
                 'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
                 'state' => 'pending',
                 'created_at' => '2026-07-03 08:00:00',
                 'updated_at' => '2026-07-03 08:00:00',
@@ -232,6 +234,7 @@ class TaskTest extends TestCase
                 'priority' => 'low',
                 'category' => 'Work',
                 'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
                 'state' => 'pending',
                 'created_at' => '2026-07-02 08:00:00',
                 'updated_at' => '2026-07-02 08:00:00',
@@ -254,6 +257,7 @@ class TaskTest extends TestCase
                 'priority' => 'low',
                 'category' => 'Work',
                 'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
                 'state' => 'pending',
                 'created_at' => '2026-07-01 08:00:00',
                 'updated_at' => '2026-07-01 08:00:00',
@@ -265,6 +269,7 @@ class TaskTest extends TestCase
                 'priority' => 'low',
                 'category' => 'Work',
                 'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
                 'state' => 'pending',
                 'created_at' => '2026-07-03 08:00:00',
                 'updated_at' => '2026-07-03 08:00:00',
@@ -276,6 +281,7 @@ class TaskTest extends TestCase
                 'priority' => 'low',
                 'category' => 'Work',
                 'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
                 'state' => 'pending',
                 'created_at' => '2026-07-02 08:00:00',
                 'updated_at' => '2026-07-02 08:00:00',
@@ -298,6 +304,7 @@ class TaskTest extends TestCase
                 'priority' => $task['priority'],
                 'category' => 'Work',
                 'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
                 'state' => 'pending',
                 'created_at' => sprintf('2026-07-%02d 08:00:00', 1 + $index),
                 'updated_at' => sprintf('2026-07-%02d 08:00:00', 1 + $index),
@@ -359,5 +366,54 @@ class TaskTest extends TestCase
         $response->assertOk();
         $response->assertSee('First task');
         $response->assertDontSee('Second task');
+    }
+
+    public function test_dashboard_filters_tasks_by_calendar_date(): void
+    {
+        Task::query()->insert([
+            [
+                'title' => 'Created today',
+                'description' => null,
+                'due date' => '2026-07-20',
+                'priority' => 'low',
+                'category' => 'Work',
+                'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
+                'state' => 'pending',
+                'created_at' => '2026-07-03 09:00:00',
+                'updated_at' => '2026-07-03 09:00:00',
+            ],
+            [
+                'title' => 'Due today',
+                'description' => null,
+                'due date' => '2026-07-03',
+                'priority' => 'high',
+                'category' => 'Work',
+                'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
+                'state' => 'pending',
+                'created_at' => '2026-06-30 09:00:00',
+                'updated_at' => '2026-06-30 09:00:00',
+            ],
+            [
+                'title' => 'Unrelated task',
+                'description' => null,
+                'due date' => '2026-07-10',
+                'priority' => 'medium',
+                'category' => 'Work',
+                'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
+                'state' => 'pending',
+                'created_at' => '2026-07-01 09:00:00',
+                'updated_at' => '2026-07-01 09:00:00',
+            ],
+        ]);
+
+        $response = $this->get(route('dashboard', ['date' => '2026-07-03']));
+
+        $response->assertOk();
+        $response->assertSee('Created today');
+        $response->assertSee('Due today');
+        $response->assertDontSee('Unrelated task');
     }
 }

@@ -49,7 +49,7 @@ class CategoryController extends Controller
 
         if ($taskIds !== []) {
             Task::query()
-                ->where('user_id', Auth::id())
+                ->where('user_name', Auth::user()?->name)
                 ->whereIn('id', $taskIds)
                 ->update([
                     'category' => $category->name,

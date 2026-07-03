@@ -68,6 +68,10 @@
 
             <!-- Sort -->
             <form method="GET" action="{{ route('dashboard') }}">
+                @if (request()->filled('date'))
+                    <input type="hidden" name="date" value="{{ request('date') }}">
+                @endif
+
                 @if (request()->filled('category'))
                     <input type="hidden" name="category" value="{{ request('category') }}">
                 @endif
