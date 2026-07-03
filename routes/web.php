@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\TaskController;
+use App\Models\Task;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -19,6 +21,15 @@ Route::get('/auth/register', function () {
 Route::post('/login', LoginController::class)->name('login.store');
 Route::post('/register', RegisterController::class)->name('register.store');
 
+Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
+Route::patch('/tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
+
 Route::get('/dashboard', function () {
-    return view('dashboard');
-});
+    $tasks = Task::latest()->get();
+
+    return view('dashboard', [
+        'allTasks' => $tasks,
+        'pendingTasks' => $tasks->where('state', 'pending')->values(),
+        'completedTasks' => $tasks->where('state', 'completed')->values(),
+    ]);
+})->name('dashboard');

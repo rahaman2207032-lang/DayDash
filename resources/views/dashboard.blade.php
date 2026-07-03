@@ -74,7 +74,13 @@
         x-show="tab === 'pending'"
         class="grid lg:grid-cols-1 gap-6">
 
-        @include('components.task-card')
+        @forelse ($pendingTasks as $task)
+            @include('components.task-card', ['task' => $task])
+        @empty
+            <div class="rounded-2xl border border-dashed border-gray-300 dark:border-zinc-700 p-6 text-gray-500">
+                No pending tasks found.
+            </div>
+        @endforelse
 
 
     </div>
@@ -84,7 +90,13 @@
         x-show="tab === 'completed'"
         class="grid lg:grid-cols-1 gap-6">
 
-        @include('components.task-card', ['completed' => true])
+        @forelse ($completedTasks as $task)
+            @include('components.task-card', ['task' => $task])
+        @empty
+            <div class="rounded-2xl border border-dashed border-gray-300 dark:border-zinc-700 p-6 text-gray-500">
+                No completed tasks found.
+            </div>
+        @endforelse
 
     </div>
 

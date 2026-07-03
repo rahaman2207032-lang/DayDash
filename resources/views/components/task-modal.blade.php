@@ -28,7 +28,9 @@
     </div>
 
     <!-- Form -->
-    <form>
+    <form action="{{ route('tasks.store') }}" method="POST">
+
+      @csrf
 
       <!-- Title -->
       <div class="mb-5">
@@ -39,6 +41,7 @@
 
         <input
           type="text"
+          name="title"
           placeholder="Enter task title..."
           class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
@@ -64,6 +67,7 @@
 
         <textarea
           rows="4"
+          name="description"
           placeholder="Task description..."
           class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
@@ -86,6 +90,7 @@
 
         <input
           type="date"
+          name="due date"
           class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
                            px-4 py-3
@@ -148,6 +153,7 @@
         </label>
 
         <select
+          name="category"
           class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
                            px-4 py-3
