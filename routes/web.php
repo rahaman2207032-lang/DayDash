@@ -2,8 +2,11 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TaskController;
+use App\Models\Category;
 use App\Models\Task;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -22,28 +25,59 @@ Route::get('/auth/register', function () {
 Route::post('/login', LoginController::class)->name('login.store');
 Route::post('/register', RegisterController::class)->name('register.store');
 
-Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
-Route::put('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
-Route::patch('/tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
-Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
+Route::middleware('auth')->group(function () {
+    Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
+    Route::put('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
+    Route::patch('/tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
+    Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
 
-Route::get('/dashboard', function (Request $request) {
-    $sort = $request->query('sort', 'priority');
+    Route::post('/categories', [CategoryController::class, 'store'])->name('categories.store');
+    Route::patch('/categories/{category}/assign', [CategoryController::class, 'assign'])->name('categories.assign');
 
-    $tasks = match ($sort) {
-        'due_date' => Task::query()->orderByRaw('`due date` asc')->get(),
-        'title_asc' => Task::query()->orderBy('title')->get(),
-        'title_desc' => Task::query()->orderByDesc('title')->get(),
-        'newest_first' => Task::query()->latest()->get(),
-        'oldest_first' => Task::query()->oldest()->get(),
-        default => Task::query()
-            ->orderByRaw("CASE `priority` WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END")
-            ->get(),
-    };
+    Route::get('/dashboard', function (Request $request) {
+        $sort = $request->query('sort', 'priority');
+        $userId = Auth::id();
 
-    return view('dashboard', [
-        'allTasks' => $tasks,
-        'pendingTasks' => $tasks->where('state', 'pending')->values(),
-        'completedTasks' => $tasks->where('state', 'completed')->values(),
-    ]);
-})->name('dashboard');
+        $categories = Category::query()
+            ->where('user_id', $userId)
+            ->orderBy('name')
+            ->get();
+
+        $selectedCategory = null;
+        if ($request->filled('category')) {
+            $selectedCategory = $categories->firstWhere('id', $request->integer('category'));
+        }
+
+        $setupCategory = null;
+        if ($request->filled('setup_category')) {
+            $setupCategory = $categories->firstWhere('id', $request->integer('setup_category'));
+        }
+
+        $taskQuery = Task::query()->where('user_id', $userId);
+
+        if ($selectedCategory) {
+            $taskQuery->where('category', $selectedCategory->name);
+        }
+
+        match ($sort) {
+            'due_date' => $taskQuery->orderByRaw('`due date` asc'),
+            'title_asc' => $taskQuery->orderBy('title'),
+            'title_desc' => $taskQuery->orderByDesc('title'),
+            'newest_first' => $taskQuery->latest(),
+            'oldest_first' => $taskQuery->oldest(),
+            default => $taskQuery->orderByRaw("CASE `priority` WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3 ELSE 4 END"),
+        };
+
+        $tasks = $taskQuery->get();
+
+        return view('dashboard', [
+            'allTasks' => $tasks,
+            'pendingTasks' => $tasks->where('state', 'pending')->values(),
+            'completedTasks' => $tasks->where('state', 'completed')->values(),
+            'categories' => $categories,
+            'selectedCategory' => $selectedCategory,
+            'setupCategory' => $setupCategory,
+            'assignableTasks' => Task::query()->where('user_id', $userId)->orderBy('title')->get(),
+        ]);
+    })->name('dashboard');
+});

@@ -68,6 +68,14 @@
 
             <!-- Sort -->
             <form method="GET" action="{{ route('dashboard') }}">
+                @if (request()->filled('category'))
+                    <input type="hidden" name="category" value="{{ request('category') }}">
+                @endif
+
+                @if (request()->filled('setup_category'))
+                    <input type="hidden" name="setup_category" value="{{ request('setup_category') }}">
+                @endif
+
                 <select
                     name="sort"
                     onchange="this.form.submit()"

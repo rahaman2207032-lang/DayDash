@@ -100,18 +100,18 @@
                     class="w-9 h-9 rounded-full bg-primary
                            text-white flex items-center justify-center font-bold">
 
-                    S
+                    {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
 
                 </div>
 
                 <div class="hidden lg:block text-left">
 
                     <p class="text-sm font-semibold">
-                        Shahira
+                        {{ auth()->user()->name }}
                     </p>
 
                     <p class="text-xs text-gray-500">
-                        View Profile
+                        Logged in
                     </p>
 
                 </div>

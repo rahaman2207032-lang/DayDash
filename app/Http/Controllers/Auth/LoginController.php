@@ -25,6 +25,6 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended('/')->with('success', 'Login successful.');
+        return redirect()->intended('/dashboard')->with('success', 'Login successful.');
     }
 }
