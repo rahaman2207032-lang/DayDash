@@ -162,7 +162,9 @@
                            focus:ring-primary">
 
           <option>Select Category</option>
-
+          <option>Personal</option>
+          <option>Study</option>
+          <option>Work</option>
         </select>
 
       </div>
