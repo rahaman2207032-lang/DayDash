@@ -67,29 +67,31 @@
         <div class="flex gap-3">
 
             <!-- Sort -->
-            <select
-                class=" cursor-pointer rounded-xl border border-gray-300 dark:border-zinc-700
+            <form method="GET" action="{{ route('dashboard') }}">
+                <select
+                    name="sort"
+                    onchange="this.form.submit()"
+                    class="cursor-pointer rounded-xl border border-gray-300 dark:border-zinc-700
            bg-white dark:bg-zinc-900
            px-4 py-3
            focus:outline-none
            focus:ring-2
            focus:ring-primary">
 
-                <option selected disabled>Sort By</option>
+                    <option value="priority" @selected(request('sort', 'priority') === 'priority')>Priority</option>
 
-                <option>Due Date</option>
+                    <option value="due_date" @selected(request('sort') === 'due_date')>Due date</option>
 
-                <option>Priority</option>
+                    <option value="title_asc" @selected(request('sort') === 'title_asc')>Title (A-Z)</option>
 
-                <option>Title (A-Z)</option>
+                    <option value="title_desc" @selected(request('sort') === 'title_desc')>Title (Z-A)</option>
 
-                <option>Title (Z-A)</option>
+                    <option value="newest_first" @selected(request('sort') === 'newest_first')>Newest first</option>
 
-                <option>Newest First</option>
+                    <option value="oldest_first" @selected(request('sort') === 'oldest_first')>Oldest first</option>
 
-                <option>Oldest First</option>
-
-            </select>
+                </select>
+            </form>
 
             <!-- Add Task -->
             <button

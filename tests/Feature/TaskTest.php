@@ -133,4 +133,158 @@ class TaskTest extends TestCase
         $response->assertSee('pending');
         $response->assertSee('completed');
     }
+
+    public function test_dashboard_defaults_to_priority_sort(): void
+    {
+        $this->seedPendingTasks([
+            ['title' => 'Low priority', 'priority' => 'low'],
+            ['title' => 'Medium priority', 'priority' => 'medium'],
+            ['title' => 'High priority', 'priority' => 'high'],
+        ]);
+
+        $response = $this->get(route('dashboard'));
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['High priority', 'Medium priority', 'Low priority']);
+    }
+
+    public function test_dashboard_can_sort_by_due_date(): void
+    {
+        $this->seedPendingTasks([
+            ['title' => 'Due date 3', 'priority' => 'low', 'due date' => '2026-07-13'],
+            ['title' => 'Due date 1', 'priority' => 'low', 'due date' => '2026-07-11'],
+            ['title' => 'Due date 2', 'priority' => 'low', 'due date' => '2026-07-12'],
+        ]);
+
+        $response = $this->get(route('dashboard', ['sort' => 'due_date']));
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['Due date 1', 'Due date 2', 'Due date 3']);
+    }
+
+    public function test_dashboard_can_sort_by_title_ascending(): void
+    {
+        $this->seedPendingTasks([
+            ['title' => 'Zulu', 'priority' => 'low'],
+            ['title' => 'Alpha', 'priority' => 'low'],
+            ['title' => 'Mike', 'priority' => 'low'],
+        ]);
+
+        $response = $this->get(route('dashboard', ['sort' => 'title_asc']));
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['Alpha', 'Mike', 'Zulu']);
+    }
+
+    public function test_dashboard_can_sort_by_title_descending(): void
+    {
+        $this->seedPendingTasks([
+            ['title' => 'Alpha', 'priority' => 'low'],
+            ['title' => 'Mike', 'priority' => 'low'],
+            ['title' => 'Zulu', 'priority' => 'low'],
+        ]);
+
+        $response = $this->get(route('dashboard', ['sort' => 'title_desc']));
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['Zulu', 'Mike', 'Alpha']);
+    }
+
+    public function test_dashboard_can_sort_by_newest_first(): void
+    {
+        Task::query()->insert([
+            [
+                'title' => 'Oldest task',
+                'description' => null,
+                'due date' => '2026-07-11',
+                'priority' => 'low',
+                'category' => 'Work',
+                'state' => 'pending',
+                'created_at' => '2026-07-01 08:00:00',
+                'updated_at' => '2026-07-01 08:00:00',
+            ],
+            [
+                'title' => 'Newest task',
+                'description' => null,
+                'due date' => '2026-07-12',
+                'priority' => 'low',
+                'category' => 'Work',
+                'state' => 'pending',
+                'created_at' => '2026-07-03 08:00:00',
+                'updated_at' => '2026-07-03 08:00:00',
+            ],
+            [
+                'title' => 'Middle task',
+                'description' => null,
+                'due date' => '2026-07-13',
+                'priority' => 'low',
+                'category' => 'Work',
+                'state' => 'pending',
+                'created_at' => '2026-07-02 08:00:00',
+                'updated_at' => '2026-07-02 08:00:00',
+            ],
+        ]);
+
+        $response = $this->get(route('dashboard', ['sort' => 'newest_first']));
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['Newest task', 'Middle task', 'Oldest task']);
+    }
+
+    public function test_dashboard_can_sort_by_oldest_first(): void
+    {
+        Task::query()->insert([
+            [
+                'title' => 'Oldest task',
+                'description' => null,
+                'due date' => '2026-07-11',
+                'priority' => 'low',
+                'category' => 'Work',
+                'state' => 'pending',
+                'created_at' => '2026-07-01 08:00:00',
+                'updated_at' => '2026-07-01 08:00:00',
+            ],
+            [
+                'title' => 'Newest task',
+                'description' => null,
+                'due date' => '2026-07-12',
+                'priority' => 'low',
+                'category' => 'Work',
+                'state' => 'pending',
+                'created_at' => '2026-07-03 08:00:00',
+                'updated_at' => '2026-07-03 08:00:00',
+            ],
+            [
+                'title' => 'Middle task',
+                'description' => null,
+                'due date' => '2026-07-13',
+                'priority' => 'low',
+                'category' => 'Work',
+                'state' => 'pending',
+                'created_at' => '2026-07-02 08:00:00',
+                'updated_at' => '2026-07-02 08:00:00',
+            ],
+        ]);
+
+        $response = $this->get(route('dashboard', ['sort' => 'oldest_first']));
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['Oldest task', 'Middle task', 'Newest task']);
+    }
+
+    private function seedPendingTasks(array $tasks): void
+    {
+        foreach ($tasks as $index => $task) {
+            Task::query()->insert([
+                'title' => $task['title'],
+                'description' => null,
+                'due date' => $task['due date'] ?? sprintf('2026-07-%02d', 10 + $index),
+                'priority' => $task['priority'],
+                'category' => 'Work',
+                'state' => 'pending',
+                'created_at' => sprintf('2026-07-%02d 08:00:00', 1 + $index),
+                'updated_at' => sprintf('2026-07-%02d 08:00:00', 1 + $index),
+            ]);
+        }
+    }
 }
