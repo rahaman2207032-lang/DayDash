@@ -1,5 +1,6 @@
 @php
     $currentSort = request('sort', 'priority');
+    $currentDate = request('date');
     $selectedCategoryId = request('category');
 @endphp
 
@@ -43,7 +44,7 @@
 
             @forelse ($categories as $category)
                 <a
-                    href="{{ route('dashboard', ['sort' => $currentSort, 'category' => $category->id]) }}"
+                    href="{{ route('dashboard', array_filter(['sort' => $currentSort, 'date' => $currentDate, 'category' => $category->id])) }}"
                     class="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-left font-medium transition cursor-pointer mt-2 {{ (string) $selectedCategoryId === (string) $category->id ? 'bg-primary text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
 
                     <span class="text-xl">🏷</span>
