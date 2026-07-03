@@ -53,6 +53,58 @@ class TaskTest extends TestCase
         ]);
     }
 
+    public function test_task_can_be_updated(): void
+    {
+        $task = Task::create([
+            'title' => 'Old title',
+            'description' => 'Old description',
+            'due date' => '2026-07-14',
+            'priority' => 'low',
+            'category' => 'Personal',
+            'state' => 'pending',
+        ]);
+
+        $response = $this->put(route('tasks.update', $task), [
+            'title' => 'Updated title',
+            'description' => 'Updated description',
+            'due_date' => '2026-07-15',
+            'priority' => 'high',
+            'category' => 'Work',
+        ]);
+
+        $response->assertRedirect('/dashboard');
+
+        $this->assertDatabaseHas('tasks', [
+            'id' => $task->id,
+            'title' => 'Updated title',
+            'description' => 'Updated description',
+            'due date' => '2026-07-15 00:00:00',
+            'priority' => 'high',
+            'category' => 'Work',
+            'state' => 'pending',
+        ]);
+    }
+
+    public function test_task_can_be_deleted(): void
+    {
+        $task = Task::create([
+            'title' => 'Delete me',
+            'description' => 'Remove this task',
+            'due date' => '2026-07-16',
+            'priority' => 'medium',
+            'category' => 'Study',
+            'state' => 'pending',
+        ]);
+
+        $response = $this->delete(route('tasks.destroy', $task));
+
+        $response->assertRedirect('/dashboard');
+
+        $this->assertDatabaseMissing('tasks', [
+            'id' => $task->id,
+        ]);
+    }
+
     public function test_dashboard_groups_tasks_by_state(): void
     {
         Task::create([

@@ -27,13 +27,12 @@
 
         </div>
 
-        <!-- Backend: Replace # with route('tasks.update') -->
-        <form action="#" method="POST">
+        <form
+            :action="selectedTask.id ? `/tasks/${selectedTask.id}` : '#'"
+            method="POST">
 
             @csrf
             @method('PUT')
-
-            <!-- Backend: Populate task details -->
 
             <!-- Title -->
             <div class="mb-5">
@@ -44,7 +43,8 @@
 
                 <input
                     type="text"
-                    value="Demo"
+                    name="title"
+                    x-model="selectedTask.title"
                     class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
                            px-4 py-3
@@ -63,13 +63,15 @@
 
                 <textarea
                     rows="4"
+                      name="description"
+                      x-model="selectedTask.description"
                     class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
                            px-4 py-3
                            resize-none
                            focus:outline-none
                            focus:ring-2
-                           focus:ring-primary">Description</textarea>
+                          focus:ring-primary"></textarea>
 
             </div>
 
@@ -82,7 +84,8 @@
 
                 <input
                     type="date"
-                    value="2026-07-12"
+                    name="due_date"
+                    x-model="selectedTask.due_date"
                     class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
                            px-4 py-3
@@ -105,7 +108,8 @@
                         <input
                             type="radio"
                             name="priority"
-                            checked
+                            value="low"
+                            x-model="selectedTask.priority"
                             class="text-primary">
 
                         Low
@@ -115,6 +119,8 @@
                         <input
                             type="radio"
                             name="priority"
+                            value="medium"
+                            x-model="selectedTask.priority"
                             class="text-primary">
 
                         Medium
@@ -124,6 +130,8 @@
                         <input
                             type="radio"
                             name="priority"
+                            value="high"
+                            x-model="selectedTask.priority"
                             class="text-primary">
 
                         High
@@ -143,6 +151,8 @@
                 <!-- Backend: Load categories from database -->
 
                 <select
+                    name="category"
+                    x-model="selectedTask.category"
                     class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
                            px-4 py-3
@@ -150,9 +160,10 @@
                            focus:ring-2
                            focus:ring-primary">
 
-                    <option>Study</option>
-                    <option>Personal</option>
-                    <option>Work</option>
+                    <option value="">Select Category</option>
+                    <option value="Study">Study</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
 
                 </select>
 

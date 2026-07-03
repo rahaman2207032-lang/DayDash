@@ -11,6 +11,42 @@ class TaskController extends Controller
 {
     public function store(Request $request): RedirectResponse
     {
+        $taskData = $this->validatedTaskData($request);
+
+        Task::create($taskData + [
+            'state' => 'pending',
+        ]);
+
+        return redirect('/dashboard')->with('success', 'Task created successfully.');
+    }
+
+    public function update(Request $request, Task $task): RedirectResponse
+    {
+        $taskData = $this->validatedTaskData($request);
+
+        $task->update($taskData);
+
+        return redirect('/dashboard')->with('success', 'Task updated successfully.');
+    }
+
+    public function toggle(Task $task): RedirectResponse
+    {
+        $task->update([
+            'state' => $task->state === 'completed' ? 'pending' : 'completed',
+        ]);
+
+        return redirect()->back();
+    }
+
+    public function destroy(Task $task): RedirectResponse
+    {
+        $task->delete();
+
+        return redirect('/dashboard')->with('success', 'Task deleted successfully.');
+    }
+
+    private function validatedTaskData(Request $request): array
+    {
         $request->merge([
             'due_date' => $request->input('due_date', $request->input('due date')),
         ]);
@@ -23,20 +59,12 @@ class TaskController extends Controller
             'category' => ['required', 'string', 'max:255'],
         ]);
 
-        Task::create($validated + [
+        return [
+            'title' => $validated['title'],
+            'description' => $validated['description'] ?? null,
             'due date' => $validated['due_date'],
-            'state' => 'pending',
-        ]);
-
-        return redirect('/dashboard')->with('success', 'Task created successfully.');
-    }
-
-    public function toggle(Task $task): RedirectResponse
-    {
-        $task->update([
-            'state' => $task->state === 'completed' ? 'pending' : 'completed',
-        ]);
-
-        return redirect()->back();
+            'priority' => $validated['priority'],
+            'category' => $validated['category'],
+        ];
     }
 }

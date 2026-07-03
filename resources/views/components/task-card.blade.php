@@ -43,7 +43,7 @@
 
         <div x-data="{ open: false }" class="relative">
 
-            <button @click="open = !open">
+            <button type="button" @click="open = !open">
                 ⋮
             </button>
 
@@ -52,17 +52,27 @@
                 @click.away="open = false"
                 class="absolute right-0 mt-2 w-40 bg-white dark:bg-zinc-900 rounded-xl shadow-lg border">
 
-                <button @click="
-                        open=false;
-                        openEditModal=true;
+                <button type="button" @click="
+                        open = false;
+                        openEditTask(@js([
+                            'id' => $task->id,
+                            'title' => $task->title,
+                            'description' => $task->description,
+                            'due_date' => \Illuminate\Support\Carbon::parse($task->{'due date'})->format('Y-m-d'),
+                            'priority' => $task->priority,
+                            'category' => $task->category,
+                        ]));
                     "
                     class="w-full text-left px-4 py-2 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-zinc-800 hover:text-primary transition">
                     ✏ Edit Task
                 </button>
 
-                <button @click="
-                        open=false;
-                        openDeleteModal=true;
+                <button type="button" @click="
+                        open = false;
+                        openDeleteTask(@js([
+                            'id' => $task->id,
+                            'title' => $task->title,
+                        ]));
                     "
                     class="w-full text-left px-4 py-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition">
                     🗑 Delete Task
