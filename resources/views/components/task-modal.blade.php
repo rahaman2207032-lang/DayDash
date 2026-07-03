@@ -154,7 +154,7 @@
 
         <select
           name="category"
-          class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
+          class="cursor-pointer w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
                            px-4 py-3
                            focus:outline-none
@@ -162,9 +162,6 @@
                            focus:ring-primary">
 
           <option>Select Category</option>
-          <option>Personal</option>
-          <option>Study</option>
-          <option>Work</option>
 
         </select>
 
