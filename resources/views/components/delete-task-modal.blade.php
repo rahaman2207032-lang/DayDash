@@ -37,11 +37,7 @@
 
             <br>
 
-            <span class="font-semibold text-gray-700 dark:text-gray-300">
-
-                "DEMO"
-
-            </span>
+            <span class="font-semibold text-gray-700 dark:text-gray-300" x-text="selectedTask.title"></span>
 
             <br><br>
 
@@ -49,8 +45,9 @@
 
         </p>
 
-        <!-- Backend: Replace # with route('tasks.destroy') -->
-        <form action="#" method="POST">
+        <form
+            :action="selectedTask.id ? `/tasks/${selectedTask.id}` : '#'"
+            method="POST">
 
             @csrf
             @method('DELETE')

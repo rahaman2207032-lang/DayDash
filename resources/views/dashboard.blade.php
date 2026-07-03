@@ -4,11 +4,30 @@
 
 @section('content')
 
-<div x-data="{ 
+<div
+    x-data="{
         openTaskModal: false,
         openEditModal: false,
         openDeleteModal: false,
-        tab: 'pending' }" class="space-y-6">
+        tab: 'pending',
+        selectedTask: {
+            id: null,
+            title: '',
+            description: '',
+            due_date: '',
+            priority: 'low',
+            category: ''
+        },
+        openEditTask(task) {
+            this.selectedTask = task;
+            this.openEditModal = true;
+        },
+        openDeleteTask(task) {
+            this.selectedTask = task;
+            this.openDeleteModal = true;
+        }
+    }"
+    class="space-y-6">
 
     {{-- Calendar --}}
     @include('components.calendar')

@@ -22,7 +22,9 @@ Route::post('/login', LoginController::class)->name('login.store');
 Route::post('/register', RegisterController::class)->name('register.store');
 
 Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
+Route::put('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
 Route::patch('/tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
+Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
 
 Route::get('/dashboard', function () {
     $tasks = Task::latest()->get();
