@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Task;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
 class TaskController extends Controller
@@ -14,6 +15,7 @@ class TaskController extends Controller
         $taskData = $this->validatedTaskData($request);
 
         Task::create($taskData + [
+            'user_id' => Auth::id(),
             'state' => 'pending',
         ]);
 
@@ -22,6 +24,8 @@ class TaskController extends Controller
 
     public function update(Request $request, Task $task): RedirectResponse
     {
+        $this->ensureTaskOwnership($task);
+
         $taskData = $this->validatedTaskData($request);
 
         $task->update($taskData);
@@ -31,6 +35,8 @@ class TaskController extends Controller
 
     public function toggle(Task $task): RedirectResponse
     {
+        $this->ensureTaskOwnership($task);
+
         $task->update([
             'state' => $task->state === 'completed' ? 'pending' : 'completed',
         ]);
@@ -40,6 +46,8 @@ class TaskController extends Controller
 
     public function destroy(Task $task): RedirectResponse
     {
+        $this->ensureTaskOwnership($task);
+
         $task->delete();
 
         return redirect('/dashboard')->with('success', 'Task deleted successfully.');
@@ -66,5 +74,10 @@ class TaskController extends Controller
             'priority' => $validated['priority'],
             'category' => $validated['category'],
         ];
+    }
+
+    private function ensureTaskOwnership(Task $task): void
+    {
+        abort_unless($task->user_id === Auth::id(), 403);
     }
 }

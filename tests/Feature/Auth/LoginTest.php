@@ -24,7 +24,7 @@ class LoginTest extends TestCase
             'password' => 'abc12345',
         ]);
 
-        $response->assertRedirect('/');
+        $response->assertRedirect('/dashboard');
         $this->assertAuthenticated();
         $this->assertAuthenticatedAs(User::where('name', 'jane_doe')->firstOrFail());
     }

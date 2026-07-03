@@ -2,13 +2,23 @@
 
 namespace Tests\Feature;
 
+use App\Models\Category;
 use App\Models\Task;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 class TaskTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_task_can_be_created(): void
     {
@@ -199,6 +209,7 @@ class TaskTest extends TestCase
                 'due date' => '2026-07-11',
                 'priority' => 'low',
                 'category' => 'Work',
+                'user_id' => auth()->id(),
                 'state' => 'pending',
                 'created_at' => '2026-07-01 08:00:00',
                 'updated_at' => '2026-07-01 08:00:00',
@@ -209,6 +220,7 @@ class TaskTest extends TestCase
                 'due date' => '2026-07-12',
                 'priority' => 'low',
                 'category' => 'Work',
+                'user_id' => auth()->id(),
                 'state' => 'pending',
                 'created_at' => '2026-07-03 08:00:00',
                 'updated_at' => '2026-07-03 08:00:00',
@@ -219,6 +231,7 @@ class TaskTest extends TestCase
                 'due date' => '2026-07-13',
                 'priority' => 'low',
                 'category' => 'Work',
+                'user_id' => auth()->id(),
                 'state' => 'pending',
                 'created_at' => '2026-07-02 08:00:00',
                 'updated_at' => '2026-07-02 08:00:00',
@@ -240,6 +253,7 @@ class TaskTest extends TestCase
                 'due date' => '2026-07-11',
                 'priority' => 'low',
                 'category' => 'Work',
+                'user_id' => auth()->id(),
                 'state' => 'pending',
                 'created_at' => '2026-07-01 08:00:00',
                 'updated_at' => '2026-07-01 08:00:00',
@@ -250,6 +264,7 @@ class TaskTest extends TestCase
                 'due date' => '2026-07-12',
                 'priority' => 'low',
                 'category' => 'Work',
+                'user_id' => auth()->id(),
                 'state' => 'pending',
                 'created_at' => '2026-07-03 08:00:00',
                 'updated_at' => '2026-07-03 08:00:00',
@@ -260,6 +275,7 @@ class TaskTest extends TestCase
                 'due date' => '2026-07-13',
                 'priority' => 'low',
                 'category' => 'Work',
+                'user_id' => auth()->id(),
                 'state' => 'pending',
                 'created_at' => '2026-07-02 08:00:00',
                 'updated_at' => '2026-07-02 08:00:00',
@@ -281,10 +297,67 @@ class TaskTest extends TestCase
                 'due date' => $task['due date'] ?? sprintf('2026-07-%02d', 10 + $index),
                 'priority' => $task['priority'],
                 'category' => 'Work',
+                'user_id' => auth()->id(),
                 'state' => 'pending',
                 'created_at' => sprintf('2026-07-%02d 08:00:00', 1 + $index),
                 'updated_at' => sprintf('2026-07-%02d 08:00:00', 1 + $index),
             ]);
         }
+    }
+
+    public function test_dashboard_requires_login(): void
+    {
+        Auth::logout();
+        $this->app['auth']->forgetGuards();
+
+        $response = $this->get(route('dashboard'));
+
+        $response->assertRedirect('/auth/login');
+    }
+
+    public function test_category_can_be_created_assigned_and_filtered(): void
+    {
+        $firstTask = Task::create([
+            'title' => 'First task',
+            'description' => null,
+            'due date' => '2026-07-17',
+            'priority' => 'high',
+            'category' => 'Unassigned',
+            'state' => 'pending',
+        ]);
+
+        $secondTask = Task::create([
+            'title' => 'Second task',
+            'description' => null,
+            'due date' => '2026-07-18',
+            'priority' => 'medium',
+            'category' => 'Unassigned',
+            'state' => 'pending',
+        ]);
+
+        $createResponse = $this->post(route('categories.store'), [
+            'name' => 'Work',
+        ]);
+
+        $createResponse->assertRedirect();
+
+        $category = Category::where('name', 'Work')->firstOrFail();
+
+        $assignResponse = $this->patch(route('categories.assign', $category), [
+            'task_ids' => [$firstTask->id],
+        ]);
+
+        $assignResponse->assertRedirect(route('dashboard', ['category' => $category->id]));
+
+        $this->assertDatabaseHas('tasks', [
+            'id' => $firstTask->id,
+            'category' => 'Work',
+        ]);
+
+        $response = $this->get(route('dashboard', ['category' => $category->id]));
+
+        $response->assertOk();
+        $response->assertSee('First task');
+        $response->assertDontSee('Second task');
     }
 }
