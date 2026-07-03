@@ -5,11 +5,27 @@
         <!-- Left -->
         <div class="flex items-center space-x-10">
 
-            <!-- Backend: Replace # with route('tasks.search') -->
             <form
-                action="#"
+                action="{{ route('dashboard') }}"
                 method="GET"
-                x-data="{ search: '{{ request('search') }}' }">
+                class="w-full"
+                x-data="{ search: @js(request('search', '')) }">
+
+                @if (request()->filled('date'))
+                    <input type="hidden" name="date" value="{{ request('date') }}">
+                @endif
+
+                @if (request()->filled('category'))
+                    <input type="hidden" name="category" value="{{ request('category') }}">
+                @endif
+
+                @if (request()->filled('setup_category'))
+                    <input type="hidden" name="setup_category" value="{{ request('setup_category') }}">
+                @endif
+
+                @if (request()->filled('sort'))
+                    <input type="hidden" name="sort" value="{{ request('sort') }}">
+                @endif
 
                 <div class="relative hidden md:block">
 
@@ -29,7 +45,9 @@
                     </svg>
 
                     <input
+                        x-ref="searchInput"
                         x-model="search"
+                        @input.debounce.250ms="$el.form.submit()"
                         type="text"
                         name="search"
                         placeholder="Search tasks..."
@@ -44,7 +62,7 @@
                     <button
                         x-show="search.length > 0"
                         type="button"
-                        @click="search = ''"
+                        @click="search = ''; $nextTick(() => $refs.searchInput.form.requestSubmit())"
                         class="absolute right-2 top-1/2 -translate-y-1/2
                    px-3 py-1 rounded-lg
                    text-sm

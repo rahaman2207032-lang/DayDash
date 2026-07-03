@@ -37,6 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function (Request $request) {
         $sort = $request->query('sort', 'priority');
         $selectedDate = $request->query('date');
+        $search = trim((string) $request->query('search', ''));
         $userId = Auth::id();
         $userName = Auth::user()?->name;
 
@@ -59,6 +60,13 @@ Route::middleware('auth')->group(function () {
 
         if ($selectedCategory) {
             $taskQuery->where('category', $selectedCategory->name);
+        }
+
+        if ($search !== '') {
+            $taskQuery->where(function ($query) use ($search): void {
+                $query->where('title', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%');
+            });
         }
 
         if ($request->filled('date')) {
@@ -86,6 +94,7 @@ Route::middleware('auth')->group(function () {
             'categories' => $categories,
             'selectedCategory' => $selectedCategory,
             'setupCategory' => $setupCategory,
+            'search' => $search,
             'assignableTasks' => Task::query()->where('user_name', $userName)->orderBy('title')->get(),
         ]);
     })->name('dashboard');

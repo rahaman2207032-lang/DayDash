@@ -1,6 +1,7 @@
 @php
     $currentSort = request('sort', 'priority');
     $currentDate = request('date');
+    $currentSearch = request('search');
     $selectedCategoryId = request('category');
 @endphp
 
@@ -23,7 +24,7 @@
     <nav class="flex-1 px-4 py-6 overflow-y-auto">
 
         <a
-            href="{{ route('dashboard', ['sort' => $currentSort]) }}"
+            href="{{ route('dashboard', array_filter(['sort' => $currentSort, 'date' => $currentDate, 'search' => $currentSearch])) }}"
             class="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-left font-medium transition cursor-pointer {{ blank($selectedCategoryId) ? 'bg-primary text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
 
             <span class="text-xl">📋</span>
@@ -44,7 +45,7 @@
 
             @forelse ($categories as $category)
                 <a
-                    href="{{ route('dashboard', array_filter(['sort' => $currentSort, 'date' => $currentDate, 'category' => $category->id])) }}"
+                    href="{{ route('dashboard', array_filter(['sort' => $currentSort, 'date' => $currentDate, 'search' => $currentSearch, 'category' => $category->id])) }}"
                     class="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-left font-medium transition cursor-pointer mt-2 {{ (string) $selectedCategoryId === (string) $category->id ? 'bg-primary text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
 
                     <span class="text-xl">🏷</span>

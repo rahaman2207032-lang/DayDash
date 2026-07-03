@@ -416,4 +416,60 @@ class TaskTest extends TestCase
         $response->assertSee('Due today');
         $response->assertDontSee('Unrelated task');
     }
+
+    public function test_dashboard_searches_title_and_description(): void
+    {
+        Task::query()->insert([
+            [
+                'title' => 'Weekly review',
+                'description' => 'Discuss sprint progress and blockers',
+                'due date' => '2026-07-08',
+                'priority' => 'medium',
+                'category' => 'Work',
+                'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
+                'state' => 'pending',
+                'created_at' => '2026-07-03 09:00:00',
+                'updated_at' => '2026-07-03 09:00:00',
+            ],
+            [
+                'title' => 'Shopping list',
+                'description' => 'Buy milk and bread',
+                'due date' => '2026-07-08',
+                'priority' => 'low',
+                'category' => 'Personal',
+                'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
+                'state' => 'pending',
+                'created_at' => '2026-07-03 10:00:00',
+                'updated_at' => '2026-07-03 10:00:00',
+            ],
+            [
+                'title' => 'Irrelevant task',
+                'description' => 'Nothing to do with the search term',
+                'due date' => '2026-07-08',
+                'priority' => 'high',
+                'category' => 'Work',
+                'user_id' => auth()->id(),
+                'user_name' => auth()->user()->name,
+                'state' => 'pending',
+                'created_at' => '2026-07-03 11:00:00',
+                'updated_at' => '2026-07-03 11:00:00',
+            ],
+        ]);
+
+        $titleResponse = $this->get(route('dashboard', ['search' => 'review']));
+
+        $titleResponse->assertOk();
+        $titleResponse->assertSee('Weekly review');
+        $titleResponse->assertDontSee('Shopping list');
+        $titleResponse->assertDontSee('Irrelevant task');
+
+        $descriptionResponse = $this->get(route('dashboard', ['search' => 'bread']));
+
+        $descriptionResponse->assertOk();
+        $descriptionResponse->assertSee('Shopping list');
+        $descriptionResponse->assertDontSee('Weekly review');
+        $descriptionResponse->assertDontSee('Irrelevant task');
+    }
 }
