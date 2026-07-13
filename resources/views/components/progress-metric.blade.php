@@ -1,6 +1,9 @@
 <aside
   x-data="{
-        summaryTab: 'today'
+        summaryTab: 'today',
+        stats: {{ json_encode([
+            'summary' => $summary
+        ]) }}
     }"
   class="w-full lg:w-72 space-y-6">
 
@@ -11,43 +14,34 @@
       Today's Progress
     </h3>
 
-    <!-- Backend -->
     <div class="text-center">
-
+      <!-- Echo percentage straight from Blade -->
       <p class="text-5xl font-extrabold text-primary">
-        75%
+        {{ $progress['percentage'] }}%
       </p>
 
       <p class="text-sm text-gray-500 mt-1">
         Completed
       </p>
-
     </div>
 
     <!-- Progress Bar -->
     <div class="mt-6">
-
       <div class="w-full h-3 rounded-full bg-gray-200 dark:bg-zinc-700 overflow-hidden">
-
-        <!-- Backend -->
+        <!-- Explicit Blade-generated style width -->
         <div
           class="h-full rounded-full bg-primary"
-          style="width:75%;">
+          style="width: {{ $progress['percentage'] }}%;">
         </div>
-
       </div>
-
     </div>
 
-    <!-- Backend -->
+    <!-- Counters from Blade -->
     <p class="text-center text-gray-600 dark:text-gray-400 mt-5">
-
       <span class="font-semibold">
-        9 / 12
+        {{ $progress['completed'] }} / {{ $progress['total'] }}
       </span>
-
       Tasks Completed
-
     </p>
 
   </div>
@@ -59,85 +53,46 @@
       Task Summary
     </h3>
 
-    <!-- Filter -->
+    <!-- Filter Actions -->
     <div class="flex rounded-xl bg-gray-100 dark:bg-zinc-800 p-1 mb-6">
-
       <button
         @click="summaryTab='today'"
-        :class="summaryTab === 'today'
-        ? 'bg-white dark:bg-zinc-900 shadow text-primary'
-        : 'text-gray-500'"
+        :class="summaryTab === 'today' ? 'bg-white dark:bg-zinc-900 shadow text-primary' : 'text-gray-500'"
         class="flex-1 py-2 rounded-lg font-medium transition">
-
         Today
-
       </button>
 
       <button
         @click="summaryTab='week'"
-        :class="summaryTab === 'week'
-        ? 'bg-white dark:bg-zinc-900 shadow text-primary'
-        : 'text-gray-500'"
+        :class="summaryTab === 'week' ? 'bg-white dark:bg-zinc-900 shadow text-primary' : 'text-gray-500'"
         class="flex-1 py-2 rounded-lg font-medium transition">
-
         Week
-
       </button>
 
       <button
         @click="summaryTab='month'"
-        :class="summaryTab === 'month'
-        ? 'bg-white dark:bg-zinc-900 shadow text-primary'
-        : 'text-gray-500'"
+        :class="summaryTab === 'month' ? 'bg-white dark:bg-zinc-900 shadow text-primary' : 'text-gray-500'"
         class="flex-1 py-2 rounded-lg font-medium transition">
-
         Month
-
       </button>
-
     </div>
 
+    <!-- Alpine.js monitors the dynamic tab selection updates -->
     <div class="space-y-4">
-
       <div class="flex justify-between">
-
-        <span class="text-gray-500">
-          Total
-        </span>
-
-        <!-- Backend -->
-        <span class="font-semibold">
-          25
-        </span>
-
+        <span class="text-gray-500">Total</span>
+        <span class="font-semibold" x-text="stats.summary[summaryTab].total"></span>
       </div>
 
       <div class="flex justify-between">
-
-        <span class="text-gray-500">
-          Completed
-        </span>
-
-        <!-- Backend -->
-        <span class="font-semibold text-green-600">
-          18
-        </span>
-
+        <span class="text-gray-500">Completed</span>
+        <span class="font-semibold text-green-600" x-text="stats.summary[summaryTab].completed"></span>
       </div>
 
       <div class="flex justify-between">
-
-        <span class="text-gray-500">
-          Pending
-        </span>
-
-        <!-- Backend -->
-        <span class="font-semibold text-yellow-600">
-          7
-        </span>
-
+        <span class="text-gray-500">Pending</span>
+        <span class="font-semibold text-yellow-600" x-text="stats.summary[summaryTab].pending"></span>
       </div>
-
     </div>
 
   </div>
@@ -146,42 +101,26 @@
   <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-6">
 
     <h3 class="text-lg font-bold mb-5">
-
       Current Streak
-
     </h3>
 
     <div class="text-center">
+      <div class="text-6xl">🔥</div>
 
-      <div class="text-6xl">
-
-        🔥
-
-      </div>
-
-      <!-- Backend -->
+      <!-- Echo streak integer count via Blade -->
       <p class="text-4xl font-extrabold mt-3">
-
-        8
-
+        {{ $streak }}
       </p>
 
       <p class="text-gray-500">
-
         Days
-
       </p>
-
     </div>
 
     <div class="mt-5 rounded-xl bg-orange-50 dark:bg-orange-900/20 p-4">
-
       <p class="text-center text-sm text-orange-700 dark:text-orange-300">
-
         Keep it going!
-
       </p>
-
     </div>
 
   </div>
