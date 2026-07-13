@@ -1,8 +1,8 @@
 @php
-    $currentSort = request('sort', 'priority');
-    $currentDate = request('date');
-    $currentSearch = request('search');
-    $selectedCategoryId = request('category');
+$currentSort = request('sort', 'priority');
+$currentDate = request('date');
+$currentSearch = request('search');
+$selectedCategoryId = request('category');
 @endphp
 
 <aside
@@ -44,19 +44,19 @@
             </div>
 
             @forelse ($categories as $category)
-                <a
-                    href="{{ route('dashboard', array_filter(['sort' => $currentSort, 'date' => $currentDate, 'search' => $currentSearch, 'category' => $category->id])) }}"
-                    class="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-left font-medium transition cursor-pointer mt-2 {{ (string) $selectedCategoryId === (string) $category->id ? 'bg-primary text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
+            <a
+                href="{{ route('dashboard', array_filter(['sort' => $currentSort, 'date' => $currentDate, 'search' => $currentSearch, 'category' => $category->id])) }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-left font-medium transition cursor-pointer mt-2 {{ (string) $selectedCategoryId === (string) $category->id ? 'bg-primary text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
 
-                    <span class="text-xl">🏷</span>
+                <span class="text-xl">🏷</span>
 
-                    <span class="truncate">{{ $category->name }}</span>
+                <span class="truncate">{{ $category->name }}</span>
 
-                </a>
+            </a>
             @empty
-                <div class="px-2 py-3 text-sm text-gray-500">
-                    No categories yet.
-                </div>
+            <div class="px-2 py-3 text-sm text-gray-500">
+                No categories yet.
+            </div>
             @endforelse
 
             <div
@@ -120,53 +120,6 @@
                 Add Category
 
             </button>
-
-            @if ($setupCategory)
-                <div class="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-4">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <div>
-                            <p class="text-sm font-semibold text-primary">New category</p>
-                            <h4 class="text-lg font-bold">{{ $setupCategory->name }}</h4>
-                        </div>
-                        <span class="text-xs uppercase tracking-wide text-gray-500">Select tasks</span>
-                    </div>
-
-                    <form action="{{ route('categories.assign', $setupCategory) }}" method="POST" class="space-y-4">
-                        @csrf
-                        @method('PATCH')
-
-                        <div class="max-h-72 overflow-y-auto space-y-2 pr-1">
-                            @forelse ($assignableTasks as $task)
-                                <label class="flex items-center gap-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 cursor-pointer">
-                                    <input
-                                        type="checkbox"
-                                        name="task_ids[]"
-                                        value="{{ $task->id }}"
-                                        @checked($task->category === $setupCategory->name)
-                                        class="rounded border-gray-300 text-primary focus:ring-primary">
-
-                                    <span class="min-w-0">
-                                        <span class="block font-medium truncate">{{ $task->title }}</span>
-                                        <span class="block text-xs text-gray-500 truncate">{{ $task->priority }} priority</span>
-                                    </span>
-                                </label>
-                            @empty
-                                <div class="rounded-xl border border-dashed border-gray-300 dark:border-zinc-700 p-4 text-sm text-gray-500">
-                                    No tasks available yet.
-                                </div>
-                            @endforelse
-                        </div>
-
-                        <button
-                            type="submit"
-                            class="w-full px-4 py-3 rounded-xl bg-primary text-white font-medium hover:opacity-90 transition cursor-pointer">
-
-                            Save Tasks
-
-                        </button>
-                    </form>
-                </div>
-            @endif
 
         </div>
 

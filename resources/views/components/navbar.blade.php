@@ -12,19 +12,19 @@
                 x-data="{ search: @js(request('search', '')) }">
 
                 @if (request()->filled('date'))
-                    <input type="hidden" name="date" value="{{ request('date') }}">
+                <input type="hidden" name="date" value="{{ request('date') }}">
                 @endif
 
                 @if (request()->filled('category'))
-                    <input type="hidden" name="category" value="{{ request('category') }}">
+                <input type="hidden" name="category" value="{{ request('category') }}">
                 @endif
 
                 @if (request()->filled('setup_category'))
-                    <input type="hidden" name="setup_category" value="{{ request('setup_category') }}">
+                <input type="hidden" name="setup_category" value="{{ request('setup_category') }}">
                 @endif
 
                 @if (request()->filled('sort'))
-                    <input type="hidden" name="sort" value="{{ request('sort') }}">
+                <input type="hidden" name="sort" value="{{ request('sort') }}">
                 @endif
 
                 <div class="relative hidden md:block">
@@ -47,7 +47,6 @@
                     <input
                         x-ref="searchInput"
                         x-model="search"
-                        @input.debounce.250ms="$el.form.submit()"
                         type="text"
                         name="search"
                         placeholder="Search tasks..."
@@ -59,20 +58,32 @@
                    focus:ring-primary">
 
                     <!-- Clear Button -->
-                    <button
-                        x-show="search.length > 0"
-                        type="button"
-                        @click="search = ''; $nextTick(() => $refs.searchInput.form.requestSubmit())"
-                        class="absolute right-2 top-1/2 -translate-y-1/2
-                   px-3 py-1 rounded-lg
-                   text-sm
-                   bg-primary text-white
-                   hover:opacity-90
-                   transition cursor-pointer">
+                    <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
 
-                        Clear
+                        <!-- Search -->
+                        <button
+                            type="submit"
+                            class="px-3 py-1 rounded-lg text-sm
+               bg-primary text-white
+               hover:opacity-90
+               cursor-pointer">
 
-                    </button>
+                            Search
+
+                        </button>
+
+                        <!-- Clear -->
+                        <button
+                            x-show="search.length > 0"
+                            type="button"
+                            @click="search=''; $refs.searchInput.focus()"
+                            class="text-gray-500 hover:text-red-500 cursor-pointer">
+
+                            ✕
+
+                        </button>
+
+                    </div>
 
                 </div>
 

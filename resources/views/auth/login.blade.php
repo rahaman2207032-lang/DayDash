@@ -14,14 +14,21 @@
 
 <form action="{{ route('login.store') }}" method="POST" class="mt-8 space-y-4">
     @csrf
-
     <input
         type="text"
         name="username"
         placeholder="Enter your username"
         required
         value="{{ old('username') }}"
-        class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+        class="w-full px-4 py-3
+           border border-gray-200 dark:border-zinc-700
+           rounded-lg
+           bg-white dark:bg-zinc-800
+           text-gray-900 dark:text-white
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none
+           focus:ring-2
+           focus:ring-primary">
     @error('username')
     <p class="text-sm text-red-600">{{ $message }}</p>
     @enderror
@@ -31,7 +38,15 @@
         name="password"
         placeholder="Enter your password"
         required
-        class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+        class="w-full px-4 py-3
+           border border-gray-200 dark:border-zinc-700
+           rounded-lg
+           bg-white dark:bg-zinc-800
+           text-gray-900 dark:text-white
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none
+           focus:ring-2
+           focus:ring-primary">
     @error('password')
     <p class="text-sm text-red-600">{{ $message }}</p>
     @enderror
