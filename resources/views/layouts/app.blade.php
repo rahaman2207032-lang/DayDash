@@ -37,7 +37,7 @@
 
 <body class="h-screen overflow-hidden bg-slate-100 dark:bg-zinc-950 text-gray-900 dark:text-white">
 
-<div class="flex h-screen">
+<div class="flex h-screen min-w-0">
 
     {{-- Sidebar --}}
     @include('components.sidebar')

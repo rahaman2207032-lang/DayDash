@@ -61,7 +61,7 @@
             let dates = [];
 
             // Show 9 dates (4 before today, today, 4 after)
-            for (let i = -7; i <= 7; i++) {
+            for (let i = -4; i <= 4; i++) {
 
                 let d = new Date(this.currentDate);
                 d.setDate(this.currentDate.getDate() + i);
@@ -98,8 +98,6 @@
 
     class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-6">
 
-    <!-- Backend: Filter tasks according to selectedDate -->
-
     <!-- Header -->
     <div class="mb-6">
 
@@ -120,8 +118,7 @@
         <!-- Previous -->
         <button
             @click="previousWeek()"
-            class="cursor-pointer flex items-center justify-center
-                   w-12 h-12 rounded-xl
+            class="cursor-pointer flex items-center justify-center 
                    bg-gray-100 dark:bg-zinc-800
                    hover:bg-primary hover:text-white
                    transition">
@@ -131,7 +128,7 @@
         </button>
 
         <!-- Dates -->
-        <div class="flex gap-4">
+        <div class="flex gap-3">
 
             <template
                 x-for="date in getDates()"
@@ -144,16 +141,15 @@
                         : 'bg-gray-100 dark:bg-zinc-800 hover:bg-primary hover:text-white'"
 
                     class="cursor-pointer
-                           w-20 h-24
+                           w-16 h-20
                            rounded-2xl
                            transition-all duration-200
-                           flex
-                           flex-col
+                           flex flex-col
                            items-center
                            justify-center">
 
                     <span
-                        class="text-3xl font-bold"
+                        class="text-2xl font-bold"
                         x-text="date.number">
                     </span>
 
@@ -171,8 +167,7 @@
         <!-- Next -->
         <button
             @click="nextWeek()"
-            class="cursor-pointer flex items-center justify-center
-                   w-12 h-12 rounded-xl
+            class="cursor-pointer flex items-center justify-center 
                    bg-gray-100 dark:bg-zinc-800
                    hover:bg-primary hover:text-white
                    transition">

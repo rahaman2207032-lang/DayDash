@@ -1,15 +1,17 @@
 @php
-    $currentSort = request('sort', 'priority');
-    $currentDate = request('date');
-    $currentSearch = request('search');
-    $selectedCategoryId = request('category');
+$currentSort = request('sort', 'priority');
+$currentDate = request('date');
+$currentSearch = request('search');
+$selectedCategoryId = request('category');
 @endphp
 
 <aside
     x-data="{
-        addingCategory: {{ $setupCategory ? 'true' : 'false' }}
+        addingCategory: {{ $setupCategory ? 'true' : 'false' }},
+        showCategories: true,
+        categories: @js($categories)
     }"
-    class="w-72 bg-white dark:bg-zinc-900 border-r border-gray-200 dark:border-zinc-800 flex flex-col">
+    class="w-56 shrink-0 bg-white dark:bg-zinc-900 border-r border-gray-200 dark:border-zinc-800 flex flex-col">
 
     <!-- Sidebar Header -->
     <div class="px-8 py-6 border-b border-gray-200 dark:border-zinc-800">
@@ -19,171 +21,219 @@
         </h1>
 
     </div>
-
     <!-- Navigation -->
     <nav class="flex-1 px-4 py-6 overflow-y-auto">
-
+        <!-- All Tasks -->
         <a
-            href="{{ route('dashboard', array_filter(['sort' => $currentSort, 'date' => $currentDate, 'search' => $currentSearch])) }}"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-left font-medium transition cursor-pointer {{ blank($selectedCategoryId) ? 'bg-primary text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
+            href="{{ route('dashboard', array_filter([
+                'sort' => $currentSort,
+                'date' => $currentDate,
+                'search' => $currentSearch
+            ])) }}"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition
+            {{ blank($selectedCategoryId)
+                ? 'bg-primary text-white shadow'
+                : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
 
-            <span class="text-xl">📋</span>
+            <span class="text-xl">
+                📋
+            </span>
 
-            <span>All Tasks</span>
+            <span>
+                All Tasks
+            </span>
 
         </a>
-
+        <!-- Categories -->
         <div class="mt-8">
 
-            <div class="flex items-center justify-between mb-3 px-2">
+            <!-- Category Header -->
+            <div
+                @click="showCategories = !showCategories"
+                class="flex items-center justify-between mb-3 px-2 cursor-pointer">
 
                 <h3 class="text-sm uppercase tracking-wider font-semibold text-gray-500">
                     Categories
                 </h3>
+                <span
+                    class="text-gray-500 transition-transform duration-200"
+                    :class="showCategories ? 'rotate-180' : ''">
 
+                    ▼
+
+                </span>
             </div>
+            <!-- Category List -->
+            <div
+                x-show="showCategories"
+                x-transition
+                class="space-y-2">
 
-            @forelse ($categories as $category)
-                <a
-                    href="{{ route('dashboard', array_filter(['sort' => $currentSort, 'date' => $currentDate, 'search' => $currentSearch, 'category' => $category->id])) }}"
-                    class="flex items-center gap-3 px-4 py-3 rounded-xl w-full text-left font-medium transition cursor-pointer mt-2 {{ (string) $selectedCategoryId === (string) $category->id ? 'bg-primary text-white shadow' : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
+                @foreach($categories as $category)
 
-                    <span class="text-xl">🏷</span>
+                <div
+                    x-data="{
+                        openMenu:false,
+                        editing:false,
+                        deleted:false,
+                        name:'{{ $category->name }}'
+                    }"
+                    x-show="!deleted"
+                    class="relative flex items-center gap-2">
 
-                    <span class="truncate">{{ $category->name }}</span>
+                    <!-- Category Button -->
+                    <a
+                        href="{{ route('dashboard', [
+                            'category'=>$category->id
+                        ]) }}"
+                                            class="flex-1 flex items-center gap-3 px-4 py-3 rounded-xl
+                        font-medium transition
+                        {{ (string)$selectedCategoryId === (string)$category->id
+                            ? 'bg-primary text-white shadow'
+                            : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
+                        <span class="text-xl">
+                            🏷
+                        </span>
+                        <!-- Normal Name -->
+                        <span
+                            x-show="!editing"
+                            class="truncate"
+                            x-text="name">
+                        </span>
+                        <!-- Edit Input -->
+                        <input
+                            x-show="editing"
+                            x-model="name"
+                            @keydown.enter="editing=false"
+                            class="w-full rounded-lg px-2 py-1 border
+                            bg-white dark:bg-zinc-800">
+                    </a>
+                    <!-- Three Dot -->
+                    <button
+                        @click="openMenu=!openMenu"
+                        class="w-8 h-8 rounded-lg
+                        hover:bg-gray-100 dark:hover:bg-zinc-800">
 
-                </a>
-            @empty
-                <div class="px-2 py-3 text-sm text-gray-500">
-                    No categories yet.
+                        ⋮
+
+                    </button>
+                    <!-- Menu -->
+                    <div
+                        x-show="openMenu"
+                        x-transition
+                        @click.away="openMenu=false"
+                        class="absolute right-0 top-12 z-50
+                        w-32
+                        bg-white dark:bg-zinc-900
+                        border border-gray-200 dark:border-zinc-700
+                        rounded-xl shadow-lg overflow-hidden">
+                        <!-- Edit -->
+                        <button
+                            @click="
+                                editing=true;
+                                openMenu=false
+                            "
+                            class="w-full text-left px-4 py-2
+                            hover:bg-gray-100 dark:hover:bg-zinc-800">
+
+                            ✏️ Edit
+
+                        </button>
+                        <!-- Delete -->
+                        <button
+                            @click="
+                                deleted=true;
+                                openMenu=false
+                            "
+                            class="w-full text-left px-4 py-2
+                            text-red-500
+                            hover:bg-red-50 dark:hover:bg-red-900/20">
+
+                            🗑 Delete
+                        </button>
+                    </div>
                 </div>
-            @endforelse
-
+                @endforeach
+            </div>
+            <!-- Add Category Form -->
             <div
                 x-show="addingCategory"
                 x-transition
                 class="mt-4 rounded-xl border border-gray-300 dark:border-zinc-700 p-4">
-
                 <form action="{{ route('categories.store') }}" method="POST">
-
                     @csrf
-
                     <input
                         type="text"
                         name="name"
                         placeholder="Category Name"
                         required
-                        class="w-full rounded-lg border border-gray-300 dark:border-zinc-700
-                       bg-white dark:bg-zinc-800
-                       px-3 py-2
-                       focus:outline-none
-                       focus:ring-2
-                       focus:ring-primary">
+                        class="w-full rounded-lg border
+                        bg-white dark:bg-zinc-800
+                        px-3 py-2">
+
 
                     <div class="flex justify-end gap-2 mt-3">
-
                         <button
                             type="button"
-                            @click="addingCategory = false"
-                            class="px-4 py-2 rounded-lg bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300 transition cursor-pointer">
+                            @click="addingCategory=false"
+                            class="px-4 py-2 rounded-lg bg-gray-200 dark:text-black">
 
                             Cancel
 
                         </button>
-
                         <button
                             type="submit"
-                            class="px-4 py-2 rounded-lg bg-primary text-white hover:opacity-90 transition cursor-pointer">
+                            class="px-4 py-2 rounded-lg bg-primary text-white">
 
                             Add
 
                         </button>
-
                     </div>
-
                 </form>
-
             </div>
-
+            <!-- Add Category Button -->
             <button
                 x-show="!addingCategory"
-                @click="addingCategory = true"
+                @click="addingCategory=true"
                 class="mt-4 w-full flex items-center justify-center gap-2
-               rounded-xl border-2 border-dashed
-               border-primary text-primary
-               py-3 font-medium
-               hover:bg-primary hover:text-white
-               transition cursor-pointer">
+                rounded-xl border-2 border-dashed
+                border-primary text-primary
+                py-3 font-medium
+                hover:bg-primary hover:text-white transition">
 
-                <span class="text-lg">+</span>
+                <span class="text-lg">
+                    +
+                </span>
 
                 Add Category
 
             </button>
-
-            @if ($setupCategory)
-                <div class="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-4">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <div>
-                            <p class="text-sm font-semibold text-primary">New category</p>
-                            <h4 class="text-lg font-bold">{{ $setupCategory->name }}</h4>
-                        </div>
-                        <span class="text-xs uppercase tracking-wide text-gray-500">Select tasks</span>
-                    </div>
-
-                    <form action="{{ route('categories.assign', $setupCategory) }}" method="POST" class="space-y-4">
-                        @csrf
-                        @method('PATCH')
-
-                        <div class="max-h-72 overflow-y-auto space-y-2 pr-1">
-                            @forelse ($assignableTasks as $task)
-                                <label class="flex items-center gap-3 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 cursor-pointer">
-                                    <input
-                                        type="checkbox"
-                                        name="task_ids[]"
-                                        value="{{ $task->id }}"
-                                        @checked($task->category === $setupCategory->name)
-                                        class="rounded border-gray-300 text-primary focus:ring-primary">
-
-                                    <span class="min-w-0">
-                                        <span class="block font-medium truncate">{{ $task->title }}</span>
-                                        <span class="block text-xs text-gray-500 truncate">{{ $task->priority }} priority</span>
-                                    </span>
-                                </label>
-                            @empty
-                                <div class="rounded-xl border border-dashed border-gray-300 dark:border-zinc-700 p-4 text-sm text-gray-500">
-                                    No tasks available yet.
-                                </div>
-                            @endforelse
-                        </div>
-
-                        <button
-                            type="submit"
-                            class="w-full px-4 py-3 rounded-xl bg-primary text-white font-medium hover:opacity-90 transition cursor-pointer">
-
-                            Save Tasks
-
-                        </button>
-                    </form>
-                </div>
-            @endif
-
         </div>
 
     </nav>
 
     <div class="border-t border-gray-200 dark:border-zinc-800 p-4">
 
-        <a href="#"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl
-                   hover:bg-gray-100 dark:hover:bg-zinc-800 transition">
+        <form method="POST" action="{{ route('logout') }}">
 
-            <span class="text-lg">⚙️</span>
+            @csrf
 
-            <span>Settings</span>
+            <button
+                type="submit"
+                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl
+            hover:bg-gray-100 dark:hover:bg-zinc-800 transition">
 
-        </a>
+                <span>
+                    🚪
+                </span>
+
+                <span>
+                    Log out
+                </span>
+
+            </button>
+
+        </form>
 
     </div>
-
 </aside>

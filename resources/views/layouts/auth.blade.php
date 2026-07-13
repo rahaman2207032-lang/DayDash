@@ -48,7 +48,7 @@
                     <span x-show="darkMode">☀️</span>
                     <span x-show="!darkMode">🌙</span>
                 </button>
-                <a href="/auth/login" class="text-lg font-medium text-gray-700 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-500no">Log In</a>
+                <a href="/auth/login" class="text-lg font-medium text-gray-700 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-500">Log In</a>
                 <a href="/auth/register" class="text-lg font-medium text-gray-700 dark:text-gray-300 hover:text-yellow-600 dark:hover:text-yellow-500">Sign Up</a>
             </div>
         </div>

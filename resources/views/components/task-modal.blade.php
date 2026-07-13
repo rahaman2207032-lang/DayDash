@@ -48,7 +48,7 @@
                            px-4 py-3
                            focus:outline-none
                            focus:ring-2
-                           focus:ring-primary">
+                           focus:ring-primary" required>
 
       </div>
 
@@ -84,7 +84,7 @@
 
         <label class="block mb-2 font-semibold">
 
-          Due Date
+          Due Date <span class="text-red-500">*</span>
 
         </label>
 
@@ -96,7 +96,7 @@
                            px-4 py-3
                            focus:outline-none
                            focus:ring-2
-                           focus:ring-primary">
+                           focus:ring-primary" required>
 
       </div>
 
@@ -104,7 +104,7 @@
       <div class="mb-5">
 
         <label class="block mb-3 font-semibold">
-          Priority
+          Priority <span class="text-red-500">*</span>
         </label>
 
         <div class="flex items-center gap-8">
@@ -114,7 +114,7 @@
               type="radio"
               name="priority"
               value="low"
-              class="w-4 h-4 text-primary focus:ring-primary">
+              class="w-4 h-4 text-primary focus:ring-primary" required>
 
             <span>Low</span>
           </label>
@@ -148,7 +148,7 @@
 
         <label class="block mb-2 font-semibold">
 
-          Category
+          Category <span class="text-red-500">*</span>
 
         </label>
 
@@ -159,12 +159,16 @@
                            px-4 py-3
                            focus:outline-none
                            focus:ring-2
-                           focus:ring-primary">
+                           focus:ring-primary" required>
 
-          <option>Select Category</option>
-          <option>Personal</option>
-          <option>Study</option>
-          <option>Work</option>
+          <option value="" selected disabled>
+            Select Category
+          </option>
+          @foreach ($categories as $category)
+          <option value="{{ $category->name }}">
+            {{ $category->name }}
+          </option>
+          @endforeach
         </select>
 
       </div>

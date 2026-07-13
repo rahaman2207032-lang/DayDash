@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('auth.login');
 });
 
 Route::get('/auth/login', function () {
@@ -21,6 +21,18 @@ Route::get('/auth/login', function () {
 Route::get('/auth/register', function () {
     return view('auth.register');
 });
+
+Route::post('/logout', function (Request $request) {
+
+    Auth::logout();
+
+    $request->session()->invalidate();
+
+    $request->session()->regenerateToken();
+
+    return redirect('/');
+
+})->name('logout');
 
 Route::post('/login', LoginController::class)->name('login.store');
 Route::post('/register', RegisterController::class)->name('register.store');

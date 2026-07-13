@@ -63,8 +63,8 @@
 
                 <textarea
                     rows="4"
-                      name="description"
-                      x-model="selectedTask.description"
+                    name="description"
+                    x-model="selectedTask.description"
                     class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
                            px-4 py-3
@@ -160,10 +160,14 @@
                            focus:ring-2
                            focus:ring-primary">
 
-                    <option value="">Select Category</option>
-                    <option value="Study">Study</option>
-                    <option value="Personal">Personal</option>
-                    <option value="Work">Work</option>
+                    <option value="" selected disabled>
+                        Select Category
+                    </option>
+                    @foreach ($categories as $category)
+                    <option value="{{ $category->name }}">
+                        {{ $category->name }}
+                    </option>
+                    @endforeach
 
                 </select>
 
