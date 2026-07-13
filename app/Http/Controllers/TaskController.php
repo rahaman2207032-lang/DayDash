@@ -38,9 +38,15 @@ class TaskController extends Controller
     {
         $this->ensureTaskOwnership($task);
 
+        $wasCompleted = $task->state === 'completed';
+
         $task->update([
-            'state' => $task->state === 'completed' ? 'pending' : 'completed',
+            'state' => $wasCompleted ? 'pending' : 'completed',
         ]);
+
+        if (!$wasCompleted) {
+            return redirect()->back()->with('completed', true);
+        }
 
         return redirect()->back();
     }

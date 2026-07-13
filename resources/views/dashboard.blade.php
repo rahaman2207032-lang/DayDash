@@ -11,6 +11,7 @@
         openTaskModal: false,
         openEditModal: false,
         openDeleteModal: false,
+        showCompleteModal: {{ session('completed') ? 'true' : 'false' }},
         tab: 'pending',
         selectedTask: {
             id: null,
@@ -45,9 +46,9 @@
                 <button
                     @click="tab = 'pending'"
                     :class="tab === 'pending'
-            ? 'bg-white dark:bg-zinc-900 shadow text-primary'
-            : 'text-gray-500 hover:text-primary'"
-                    class="px-6 py-2 rounded-lg font-medium transition-all duration-200">
+                    ? 'bg-white dark:bg-zinc-900 shadow text-primary'
+                    : 'text-gray-500 hover:text-primary'"
+                    class="h-12 px-6 rounded-xl font-medium transition-all duration-200">
 
                     Pending
 
@@ -56,9 +57,9 @@
                 <button
                     @click="tab = 'completed'"
                     :class="tab === 'completed'
-            ? 'bg-white dark:bg-zinc-900 shadow text-primary'
-            : 'text-gray-500 hover:text-primary'"
-                    class="px-6 py-2 rounded-lg font-medium transition-all duration-200">
+                    ? 'bg-white dark:bg-zinc-900 shadow text-primary'
+                    : 'text-gray-500 hover:text-primary'"
+                    class="h-12 px-6 rounded-xl font-medium transition-all duration-200">
 
                     Completed
 
@@ -91,11 +92,11 @@
                         name="sort"
                         onchange="this.form.submit()"
                         class="cursor-pointer rounded-xl border border-gray-300 dark:border-zinc-700
-           bg-white dark:bg-zinc-900
-           px-4 py-3
-           focus:outline-none
-           focus:ring-2
-           focus:ring-primary">
+                        bg-white dark:bg-zinc-900
+                        h-12 px-4
+                        focus:outline-none
+                        focus:ring-2
+                        focus:ring-primary">
 
                         <option value="priority" @selected(request('sort', 'priority' )==='priority' )>Priority</option>
 
@@ -115,7 +116,7 @@
                 <!-- Add Task -->
                 <button
                     @click="openTaskModal = true"
-                    class="bg-primary text-white px-6 py-3 rounded-xl hover:opacity-90 transition">
+                    class="h-12 bg-primary text-white px-6 rounded-xl hover:opacity-90 transition flex items-center">
 
                     + Add Task
 
@@ -134,11 +135,45 @@
             @forelse ($pendingTasks as $task)
             @include('components.task-card', ['task' => $task])
             @empty
-            <div class="rounded-2xl border border-dashed border-gray-300 dark:border-zinc-700 p-6 text-gray-500">
-                No pending tasks found.
-            </div>
-            @endforelse
 
+            <div
+                class="flex flex-col items-center justify-center
+           rounded-2xl
+           border border-dashed border-gray-300 dark:border-zinc-700
+           bg-white dark:bg-zinc-900
+           p-10
+           text-center">
+
+
+                <!-- Success Icon -->
+                <div
+                    class="w-20 h-20 rounded-full
+               bg-green-100 dark:bg-green-900/30
+               flex items-center justify-center
+               mb-6
+               animate-bounce">
+
+                    <span class="text-5xl">
+                        ✓
+                    </span>
+
+                </div>
+
+
+                <!-- Message -->
+                <h3 class="text-2xl font-bold">
+                    You're all caught up! 🎉
+                </h3>
+
+
+                <p class="mt-3 text-gray-500 dark:text-gray-400 max-w-sm">
+
+                    No pending tasks left.
+                    Enjoy your free time or create a new goal.
+                </p>
+            </div>
+
+            @endforelse
 
         </div>
 
@@ -161,6 +196,55 @@
         @include('components.edit-task-modal')
         @include('components.delete-task-modal')
 
+        <!-- Completion Modal -->
+        <div
+            x-show="showCompleteModal"
+            x-transition
+            class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+            style="display:none;">
+
+            <div
+                class="bg-white dark:bg-zinc-900 rounded-3xl p-10 text-center shadow-xl w-full max-w-sm">
+
+
+                <div
+                    class="mx-auto w-24 h-24 rounded-full
+                   bg-green-100
+                   flex items-center justify-center
+                   animate-bounce">
+
+                    <span class="text-5xl text-green-600">
+                        ✓
+                    </span>
+
+                </div>
+
+
+                <h2 class="text-3xl font-bold mt-6">
+                    Good job! 🎉
+                </h2>
+
+
+                <p class="mt-3 text-gray-500">
+                    Another task completed.
+                    Keep your momentum going!
+                </p>
+
+
+                <button
+                    @click="showCompleteModal=false"
+                    class="mt-6 px-6 py-3 rounded-xl
+                   bg-primary text-white">
+
+                    Continue
+
+                </button>
+
+
+            </div>
+
+        </div>
+
     </div>
 
     <div class="lg:col-span-1 min-w-0">
@@ -169,3 +253,17 @@
 </div>
 
 @endsection
+
+@if(session('completed'))
+<script>
+    document.addEventListener('alpine:init', () => {
+
+        Alpine.data('dashboard', () => ({
+            init() {
+                this.showCompleteModal = true;
+            }
+        }));
+
+    });
+</script>
+@endif
