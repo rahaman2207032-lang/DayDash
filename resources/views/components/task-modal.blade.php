@@ -165,7 +165,9 @@
             Select Category
           </option>
           @foreach ($categories as $category)
-          <option value="">{{ $category->name }}</option>
+          <option value="{{ $category->name }}">
+            {{ $category->name }}
+          </option>
           @endforeach
         </select>
 

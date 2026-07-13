@@ -61,7 +61,7 @@
             let dates = [];
 
             // Show 9 dates (4 before today, today, 4 after)
-            for (let i = -7; i <= 7; i++) {
+            for (let i = -4; i <= 4; i++) {
 
                 let d = new Date(this.currentDate);
                 d.setDate(this.currentDate.getDate() + i);
@@ -118,7 +118,7 @@
         <!-- Previous -->
         <button
             @click="previousWeek()"
-            class="cursor-pointer flex items-center justify-center w-12
+            class="cursor-pointer flex items-center justify-center 
                    bg-gray-100 dark:bg-zinc-800
                    hover:bg-primary hover:text-white
                    transition">
@@ -128,7 +128,7 @@
         </button>
 
         <!-- Dates -->
-        <div class="flex gap-4">
+        <div class="flex gap-3">
 
             <template
                 x-for="date in getDates()"
@@ -141,11 +141,10 @@
                         : 'bg-gray-100 dark:bg-zinc-800 hover:bg-primary hover:text-white'"
 
                     class="cursor-pointer
-                           w-14 h-20
+                           w-16 h-20
                            rounded-2xl
                            transition-all duration-200
-                           flex
-                           flex-col
+                           flex flex-col
                            items-center
                            justify-center">
 
@@ -168,7 +167,7 @@
         <!-- Next -->
         <button
             @click="nextWeek()"
-            class="cursor-pointer flex items-center justify-center w-12 
+            class="cursor-pointer flex items-center justify-center 
                    bg-gray-100 dark:bg-zinc-800
                    hover:bg-primary hover:text-white
                    transition">
