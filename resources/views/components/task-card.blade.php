@@ -9,7 +9,8 @@
         <div class="flex items-start gap-4">
 
             <!-- Checkbox -->
-            <form action="{{ route('tasks.toggle', $task) }}" method="POST" class="mt-1">
+            <form action="{{ route('tasks.toggle', $task) }}" method="POST" class="mt-1" 
+            @submit="showCompleteModal = true">
                 @csrf
                 @method('PATCH')
 
