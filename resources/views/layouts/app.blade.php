@@ -37,7 +37,7 @@
 
 <body class="h-screen overflow-hidden bg-slate-100 dark:bg-zinc-950 text-gray-900 dark:text-white">
 
-<div class="flex h-screen min-w-0">
+<div x-data="{ sidebarOpen: false }" class="flex h-screen min-w-0 relative">
 
     {{-- Sidebar --}}
     @include('components.sidebar')
@@ -49,7 +49,7 @@
         @include('components.navbar')
 
         {{-- Page Content --}}
-        <main class="flex-1 overflow-y-auto p-6">
+        <main class="flex-1 overflow-y-auto p-4 md:p-6">
 
             @yield('content')
 

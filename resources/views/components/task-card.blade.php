@@ -2,7 +2,7 @@
     'task'
 ])
 
-<div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-5">
+<div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-4 md:p-5">
 
     <div class="flex justify-between items-start">
 
@@ -24,7 +24,7 @@
             <div>
 
                 <!-- Title -->
-                <h3 class="text-lg font-bold
+                <h3 class="text-base md:text-lg font-bold
                     {{ $task->state === 'completed' ? 'line-through text-gray-400 dark:text-gray-500' : '' }}">
 
                     {{ $task->title }}
@@ -32,7 +32,7 @@
                 </h3>
 
                 <!-- Description -->
-                <p class="text-gray-500 mt-1">
+                <p class="text-sm md:text-base text-gray-500 mt-1">
 
                     {{ $task->description ?? 'No description provided.' }}
 
@@ -85,17 +85,17 @@
 
     </div>
 
-    <div class="flex gap-3 mt-5">
+    <div class="flex flex-wrap gap-2 md:gap-3 mt-4 md:mt-5">
 
-        <span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-sm">
+        <span class="px-2 md:px-3 py-0.5 md:py-1 rounded-full bg-red-100 text-red-700 text-xs md:text-sm">
             {{ ucfirst($task->priority) }}
         </span>
 
-        <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-sm">
+        <span class="px-2 md:px-3 py-0.5 md:py-1 rounded-full bg-blue-100 text-blue-700 text-xs md:text-sm">
             {{ \Illuminate\Support\Carbon::parse($task->{'due date'})->format('M d, Y') }}
         </span>
 
-        <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm">
+        <span class="px-2 md:px-3 py-0.5 md:py-1 rounded-full bg-green-100 text-green-700 text-xs md:text-sm">
             {{ $task->category }}
         </span>
 

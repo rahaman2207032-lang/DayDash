@@ -8,18 +8,18 @@
   <!-- Modal -->
   <div
     @click.away="openTaskModal = false"
-    class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-zinc-700 p-8">
+    class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-zinc-700 p-6 md:p-8">
 
     <!-- Heading -->
     <div class="flex justify-between items-center mb-6">
 
-      <h2 class="text-2xl font-bold">
+      <h2 class="text-xl md:text-2xl font-bold">
         Create New Task
       </h2>
 
       <button
         @click="openTaskModal = false"
-        class="text-gray-500 hover:text-red-500 text-2xl">
+        class="text-gray-500 hover:text-red-500 text-xl md:text-2xl">
 
         &times;
 
@@ -45,7 +45,7 @@
           placeholder="Enter task title..."
           class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
-                           px-4 py-3
+                           px-3 md:px-4 py-2 md:py-3
                            focus:outline-none
                            focus:ring-2
                            focus:ring-primary" required>
@@ -71,7 +71,7 @@
           placeholder="Task description..."
           class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
-                           px-4 py-3
+                           px-3 md:px-4 py-2 md:py-3
                            resize-none
                            focus:outline-none
                            focus:ring-2
@@ -93,7 +93,7 @@
           name="due date"
           class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
-                           px-4 py-3
+                           px-3 md:px-4 py-2 md:py-3
                            focus:outline-none
                            focus:ring-2
                            focus:ring-primary" required>
@@ -107,7 +107,7 @@
           Priority <span class="text-red-500">*</span>
         </label>
 
-        <div class="flex items-center gap-8">
+        <div class="flex items-center gap-4 md:gap-8">
 
           <label class="flex items-center gap-2 cursor-pointer">
             <input
@@ -156,7 +156,7 @@
           name="category"
           class="cursor-pointer w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
-                           px-4 py-3
+                           px-3 md:px-4 py-2 md:py-3
                            focus:outline-none
                            focus:ring-2
                            focus:ring-primary" required>
@@ -174,12 +174,12 @@
       </div>
 
       <!-- Buttons -->
-      <div class="flex justify-end gap-4">
+      <div class="flex justify-end gap-3 md:gap-4">
 
         <button
           type="button"
           @click="openTaskModal = false"
-          class="px-6 py-3 rounded-xl bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300">
+          class="px-4 md:px-6 py-2 md:py-3 rounded-xl bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300">
 
           Cancel
 
@@ -187,7 +187,7 @@
 
         <button
           type="submit"
-          class="px-6 py-3 rounded-xl bg-primary text-white hover:opacity-90">
+          class="px-4 md:px-6 py-2 md:py-3 rounded-xl bg-primary text-white hover:opacity-90">
 
           Create Task
 

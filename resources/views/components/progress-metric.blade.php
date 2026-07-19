@@ -5,18 +5,18 @@
             'summary' => $summary
         ]) }}
     }"
-  class="w-full lg:w-72 space-y-6">
+  class="w-full space-y-6">
 
   <!-- Today's Progress -->
-  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-6">
+  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-5 lg:p-6">
 
-    <h3 class="text-lg font-bold mb-6">
+    <h3 class="text-base lg:text-lg font-bold mb-4 lg:mb-6">
       Today's Progress
     </h3>
 
     <div class="text-center">
       <!-- Echo percentage straight from Blade -->
-      <p class="text-5xl font-extrabold text-primary">
+      <p class="text-4xl lg:text-5xl font-extrabold text-primary">
         {{ $progress['percentage'] }}%
       </p>
 
@@ -47,9 +47,9 @@
   </div>
 
   <!-- Task Summary -->
-  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-6">
+  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-5 lg:p-6">
 
-    <h3 class="text-lg font-bold mb-5">
+    <h3 class="text-base lg:text-lg font-bold mb-4 lg:mb-5">
       Task Summary
     </h3>
 
@@ -98,17 +98,17 @@
   </div>
 
   <!-- Streak -->
-  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-6">
+  <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-5 lg:p-6">
 
-    <h3 class="text-lg font-bold mb-5">
+    <h3 class="text-base lg:text-lg font-bold mb-4 lg:mb-5">
       Current Streak
     </h3>
 
     <div class="text-center">
-      <div class="text-6xl">🔥</div>
+      <div class="text-5xl lg:text-6xl">🔥</div>
 
       <!-- Echo streak integer count via Blade -->
-      <p class="text-4xl font-extrabold mt-3">
+      <p class="text-3xl lg:text-4xl font-extrabold mt-2 lg:mt-3">
         {{ $streak }}
       </p>
 

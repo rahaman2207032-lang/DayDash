@@ -21,6 +21,15 @@
                 this.currentDate = new Date();
                 this.selectedDate = this.formatLocalDate(this.currentDate);
             }
+            this.centerScroll();
+        },
+
+        centerScroll() {
+            this.$nextTick(() => {
+                if (this.$refs.scrollContainer) {
+                    this.$refs.scrollContainer.scrollLeft = (this.$refs.scrollContainer.scrollWidth - this.$refs.scrollContainer.clientWidth) / 2;
+                }
+            });
         },
 
         parseLocalDate(dateString) {
@@ -88,21 +97,24 @@
         previousWeek() {
             this.currentDate.setDate(this.currentDate.getDate() - 7);
             this.currentDate = new Date(this.currentDate);
+            this.centerScroll();
         },
 
         nextWeek() {
             this.currentDate.setDate(this.currentDate.getDate() + 7);
             this.currentDate = new Date(this.currentDate);
+            this.centerScroll();
         }
     }"
 
+    @resize.window.debounce.100ms="centerScroll()"
     class="bg-white dark:bg-zinc-900 rounded-2xl border border-gray-200 dark:border-zinc-800 shadow-sm p-6">
 
     <!-- Header -->
     <div class="mb-6">
 
         <h2
-            class="text-3xl font-bold"
+            class="text-2xl md:text-3xl font-bold"
             x-text="monthYear()">
         </h2>
 
@@ -113,12 +125,12 @@
     </div>
 
     <!-- Date Navigation -->
-    <div class="flex items-center justify-center gap-5">
+    <div class="flex items-center justify-between md:justify-center gap-2 md:gap-5 w-full">
 
         <!-- Previous -->
         <button
             @click="previousWeek()"
-            class="cursor-pointer flex items-center justify-center 
+            class="cursor-pointer flex items-center justify-center px-3 py-2 md:px-4 md:py-3 rounded-lg md:rounded-xl
                    bg-gray-100 dark:bg-zinc-800
                    hover:bg-primary hover:text-white
                    transition">
@@ -128,7 +140,7 @@
         </button>
 
         <!-- Dates -->
-        <div class="flex gap-3">
+        <div x-ref="scrollContainer" class="flex gap-2 md:gap-3 overflow-x-auto snap-x pb-2 flex-1 md:flex-initial">
 
             <template
                 x-for="date in getDates()"
@@ -141,20 +153,21 @@
                         : 'bg-gray-100 dark:bg-zinc-800 hover:bg-primary hover:text-white'"
 
                     class="cursor-pointer
-                           w-16 h-20
-                           rounded-2xl
+                           snap-center shrink-0
+                           w-14 h-16 md:w-16 md:h-20
+                           rounded-xl md:rounded-2xl
                            transition-all duration-200
                            flex flex-col
                            items-center
                            justify-center">
 
                     <span
-                        class="text-2xl font-bold"
+                        class="text-xl md:text-2xl font-bold"
                         x-text="date.number">
                     </span>
 
                     <span
-                        class="text-sm mt-1"
+                        class="text-xs md:text-sm mt-0.5 md:mt-1"
                         x-text="date.day">
                     </span>
 
@@ -167,7 +180,7 @@
         <!-- Next -->
         <button
             @click="nextWeek()"
-            class="cursor-pointer flex items-center justify-center 
+            class="cursor-pointer flex items-center justify-center px-3 py-2 md:px-4 md:py-3 rounded-lg md:rounded-xl
                    bg-gray-100 dark:bg-zinc-800
                    hover:bg-primary hover:text-white
                    transition">
