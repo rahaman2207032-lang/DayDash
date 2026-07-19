@@ -5,18 +5,28 @@ $currentSearch = request('search');
 $selectedCategoryId = request('category');
 @endphp
 
+<!-- Mobile Backdrop -->
+<div 
+    x-show="sidebarOpen" 
+    @click="sidebarOpen = false" 
+    class="fixed inset-0 z-40 bg-black/50 md:hidden"
+    style="display: none;">
+</div>
+
 <aside
     x-data="{
         addingCategory: {{ $setupCategory ? 'true' : 'false' }},
         showCategories: true,
         categories: @js($categories)
     }"
-    class="w-56 shrink-0 bg-white dark:bg-zinc-900 border-r border-gray-200 dark:border-zinc-800 flex flex-col">
+    :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+    class="fixed inset-y-0 left-0 z-50 transform md:relative md:translate-x-0 transition duration-200 ease-in-out
+           w-56 shrink-0 bg-white dark:bg-zinc-900 border-r border-gray-200 dark:border-zinc-800 flex flex-col">
 
     <!-- Sidebar Header -->
-    <div class="px-8 py-6 border-b border-gray-200 dark:border-zinc-800">
+    <div class="px-8 h-20 flex flex-col justify-center border-b border-gray-200 dark:border-zinc-800">
 
-        <h1 class="text-3xl font-extrabold text-yellow-600 dark:text-yellow-500">
+        <h1 class="text-2xl md:text-3xl font-extrabold text-yellow-600 dark:text-yellow-500">
             DayDash
         </h1>
 
@@ -30,12 +40,12 @@ $selectedCategoryId = request('category');
                 'date' => $currentDate,
                 'search' => $currentSearch
             ])) }}"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition
+            class="flex items-center gap-3 px-3 md:px-4 py-2 md:py-3 rounded-xl font-medium transition
             {{ blank($selectedCategoryId)
                 ? 'bg-primary text-white shadow'
                 : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
 
-            <span class="text-xl">
+            <span class="text-lg md:text-xl">
                 📋
             </span>
 
@@ -86,12 +96,12 @@ $selectedCategoryId = request('category');
                         href="{{ route('dashboard', [
                             'category'=>$category->id
                         ]) }}"
-                                            class="flex-1 flex items-center gap-3 px-4 py-3 rounded-xl
+                                            class="flex-1 flex items-center gap-3 px-3 md:px-4 py-2 md:py-3 rounded-xl
                         font-medium transition
                         {{ (string)$selectedCategoryId === (string)$category->id
                             ? 'bg-primary text-white shadow'
                             : 'hover:bg-gray-100 dark:hover:bg-zinc-800' }}">
-                        <span class="text-xl">
+                        <span class="text-lg md:text-xl">
                             🏷
                         </span>
                         <!-- Normal Name -->
@@ -198,7 +208,7 @@ $selectedCategoryId = request('category');
                 class="mt-4 w-full flex items-center justify-center gap-2
                 rounded-xl border-2 border-dashed
                 border-primary text-primary
-                py-3 font-medium
+                py-2 md:py-3 font-medium
                 hover:bg-primary hover:text-white transition">
 
                 <span class="text-lg">
@@ -220,7 +230,7 @@ $selectedCategoryId = request('category');
 
             <button
                 type="submit"
-                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl
+                class="w-full flex items-center gap-3 px-3 md:px-4 py-2 md:py-3 rounded-xl
             hover:bg-gray-100 dark:hover:bg-zinc-800 transition">
 
                 <span>

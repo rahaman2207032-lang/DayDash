@@ -8,7 +8,7 @@
     <!-- Modal -->
     <div
         @click.away="openDeleteModal = false"
-        class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-zinc-700 p-8">
+        class="w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-zinc-700 p-6 md:p-8">
 
         <!-- Icon -->
         <div class="flex justify-center mb-5">
@@ -24,7 +24,7 @@
         </div>
 
         <!-- Title -->
-        <h2 class="text-2xl font-bold text-center mb-3">
+        <h2 class="text-xl md:text-2xl font-bold text-center mb-3">
 
             Delete Task
 
@@ -57,7 +57,7 @@
                 <button
                     type="button"
                     @click="openDeleteModal = false"
-                    class="px-6 py-3 rounded-xl bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300 transition">
+                    class="px-4 md:px-6 py-2 md:py-3 rounded-xl bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300 transition">
 
                     Cancel
 
@@ -65,7 +65,7 @@
 
                 <button
                     type="submit"
-                    class="px-6 py-3 rounded-xl bg-red-600 text-white hover:bg-red-700 transition">
+                    class="px-4 md:px-6 py-2 md:py-3 rounded-xl bg-red-600 text-white hover:bg-red-700 transition">
 
                     Delete
 

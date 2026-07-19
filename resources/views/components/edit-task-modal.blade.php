@@ -8,18 +8,18 @@
     <!-- Modal -->
     <div
         @click.away="openEditModal = false"
-        class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-zinc-700 p-8">
+        class="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-zinc-700 p-6 md:p-8">
 
         <!-- Header -->
         <div class="flex justify-between items-center mb-6">
 
-            <h2 class="text-2xl font-bold">
+            <h2 class="text-xl md:text-2xl font-bold">
                 Edit Task
             </h2>
 
             <button
                 @click="openEditModal = false"
-                class="text-2xl text-gray-500 hover:text-red-500">
+                class="text-xl md:text-2xl text-gray-500 hover:text-red-500">
 
                 &times;
 
@@ -47,7 +47,7 @@
                     x-model="selectedTask.title"
                     class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
-                           px-4 py-3
+                           px-3 md:px-4 py-2 md:py-3
                            focus:outline-none
                            focus:ring-2
                            focus:ring-primary">
@@ -67,7 +67,7 @@
                     x-model="selectedTask.description"
                     class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
-                           px-4 py-3
+                           px-3 md:px-4 py-2 md:py-3
                            resize-none
                            focus:outline-none
                            focus:ring-2
@@ -88,7 +88,7 @@
                     x-model="selectedTask.due_date"
                     class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
-                           px-4 py-3
+                           px-3 md:px-4 py-2 md:py-3
                            focus:outline-none
                            focus:ring-2
                            focus:ring-primary">
@@ -102,7 +102,7 @@
                     Priority
                 </label>
 
-                <div class="flex gap-8">
+                <div class="flex gap-4 md:gap-8">
 
                     <label class="flex items-center gap-2 cursor-pointer">
                         <input
@@ -155,7 +155,7 @@
                     x-model="selectedTask.category"
                     class="w-full rounded-xl border border-gray-300 dark:border-zinc-700
                            bg-white dark:bg-zinc-800
-                           px-4 py-3
+                           px-3 md:px-4 py-2 md:py-3
                            focus:outline-none
                            focus:ring-2
                            focus:ring-primary">
@@ -174,12 +174,12 @@
             </div>
 
             <!-- Buttons -->
-            <div class="flex justify-end gap-4">
+            <div class="flex justify-end gap-3 md:gap-4">
 
                 <button
                     type="button"
                     @click="openEditModal=false"
-                    class="px-6 py-3 rounded-xl bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300">
+                    class="px-4 md:px-6 py-2 md:py-3 rounded-xl bg-gray-200 dark:bg-zinc-700 hover:bg-gray-300">
 
                     Cancel
 
@@ -187,7 +187,7 @@
 
                 <button
                     type="submit"
-                    class="px-6 py-3 rounded-xl bg-primary text-white hover:opacity-90">
+                    class="px-4 md:px-6 py-2 md:py-3 rounded-xl bg-primary text-white hover:opacity-90">
 
                     Save Changes
 

@@ -4,7 +4,7 @@
 
 @section('content')
 
-<div class="grid lg:grid-cols-4 gap-6 min-w-0">
+<div class="flex flex-col lg:flex-row gap-6 min-w-0">
 
     <div
         x-data="{
@@ -30,7 +30,7 @@
             this.openDeleteModal = true;
         }
     }"
-        class="lg:col-span-3 min-w-0 space-y-6">
+        class="flex-1 min-w-0 space-y-6">
 
         {{-- Calendar --}}
         @include('components.calendar')
@@ -48,7 +48,7 @@
                     :class="tab === 'pending'
                     ? 'bg-white dark:bg-zinc-900 shadow text-primary'
                     : 'text-gray-500 hover:text-primary'"
-                    class="h-12 px-6 rounded-xl font-medium transition-all duration-200">
+                    class="h-10 md:h-12 px-4 md:px-6 rounded-lg md:rounded-xl text-sm md:text-base font-medium transition-all duration-200">
 
                     Pending
 
@@ -59,7 +59,7 @@
                     :class="tab === 'completed'
                     ? 'bg-white dark:bg-zinc-900 shadow text-primary'
                     : 'text-gray-500 hover:text-primary'"
-                    class="h-12 px-6 rounded-xl font-medium transition-all duration-200">
+                    class="h-10 md:h-12 px-4 md:px-6 rounded-lg md:rounded-xl text-sm md:text-base font-medium transition-all duration-200">
 
                     Completed
 
@@ -91,9 +91,9 @@
                     <select
                         name="sort"
                         onchange="this.form.submit()"
-                        class="cursor-pointer rounded-xl border border-gray-300 dark:border-zinc-700
+                        class="cursor-pointer rounded-lg md:rounded-xl border border-gray-300 dark:border-zinc-700
                         bg-white dark:bg-zinc-900
-                        h-12 px-4
+                        h-10 md:h-12 px-3 md:px-4 text-sm md:text-base
                         focus:outline-none
                         focus:ring-2
                         focus:ring-primary">
@@ -116,7 +116,7 @@
                 <!-- Add Task -->
                 <button
                     @click="openTaskModal = true"
-                    class="h-12 bg-primary text-white px-6 rounded-xl hover:opacity-90 transition flex items-center">
+                    class="h-10 md:h-12 bg-primary text-white px-4 md:px-6 rounded-lg md:rounded-xl text-sm md:text-base hover:opacity-90 transition flex items-center">
 
                     + Add Task
 
@@ -141,7 +141,7 @@
            rounded-2xl
            border border-dashed border-gray-300 dark:border-zinc-700
            bg-white dark:bg-zinc-900
-           p-10
+           p-6 md:p-10
            text-center">
 
 
@@ -161,12 +161,12 @@
 
 
                 <!-- Message -->
-                <h3 class="text-2xl font-bold">
+                <h3 class="text-xl md:text-2xl font-bold">
                     You're all caught up! 🎉
                 </h3>
 
 
-                <p class="mt-3 text-gray-500 dark:text-gray-400 max-w-sm">
+                <p class="mt-2 md:mt-3 text-sm md:text-base text-gray-500 dark:text-gray-400 max-w-sm">
 
                     No pending tasks left.
                     Enjoy your free time or create a new goal.
@@ -204,28 +204,28 @@
             style="display:none;">
 
             <div
-                class="bg-white dark:bg-zinc-900 rounded-3xl p-10 text-center shadow-xl w-full max-w-sm">
+                class="bg-white dark:bg-zinc-900 rounded-3xl p-6 md:p-10 text-center shadow-xl w-full max-w-sm">
 
 
                 <div
-                    class="mx-auto w-24 h-24 rounded-full
+                    class="mx-auto w-20 h-20 md:w-24 md:h-24 rounded-full
                    bg-green-100
                    flex items-center justify-center
                    animate-bounce">
 
-                    <span class="text-5xl text-green-600">
+                    <span class="text-4xl md:text-5xl text-green-600">
                         ✓
                     </span>
 
                 </div>
 
 
-                <h2 class="text-3xl font-bold mt-6">
+                <h2 class="text-2xl md:text-3xl font-bold mt-4 md:mt-6">
                     Good job! 🎉
                 </h2>
 
 
-                <p class="mt-3 text-gray-500">
+                <p class="mt-2 md:mt-3 text-sm md:text-base text-gray-500">
                     Another task completed.
                     Keep your momentum going!
                 </p>
@@ -233,7 +233,7 @@
 
                 <button
                     @click="showCompleteModal=false"
-                    class="mt-6 px-6 py-3 rounded-xl
+                    class="mt-4 md:mt-6 px-4 md:px-6 py-2 md:py-3 rounded-xl
                    bg-primary text-white">
 
                     Continue
@@ -247,7 +247,7 @@
 
     </div>
 
-    <div class="lg:col-span-1 min-w-0">
+    <div class="w-full lg:w-72 shrink-0">
         @include('components.progress-metric')
     </div>
 </div>

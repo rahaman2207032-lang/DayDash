@@ -1,9 +1,19 @@
-<header class="bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 shadow-sm">
+<header class="bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 shadow-sm h-20 flex flex-col justify-center">
 
-    <div class="flex items-center justify-between px-8 py-4">
+    <div class="flex items-center justify-between px-4 md:px-8">
 
         <!-- Left -->
-        <div class="flex items-center space-x-10">
+        <div class="flex items-center space-x-4 md:space-x-10">
+
+            <!-- Mobile Menu Toggle -->
+            <button 
+                @click="sidebarOpen = !sidebarOpen"
+                type="button"
+                class="md:hidden p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
 
             <form
                 action="{{ route('dashboard') }}"
@@ -52,7 +62,7 @@
                         placeholder="Search tasks..."
                         class="w-80 rounded-xl border border-gray-200 dark:border-zinc-700
                    bg-gray-50 dark:bg-zinc-800
-                   py-3 pl-11 pr-16
+                   py-2 md:py-3 pl-10 md:pl-11 pr-14 md:pr-16 text-sm md:text-base
                    focus:outline-none
                    focus:ring-2
                    focus:ring-primary">
@@ -126,7 +136,7 @@
                        transition">
 
                 <div
-                    class="w-9 h-9 rounded-full bg-primary
+                    class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-primary
                            text-white flex items-center justify-center font-bold">
 
                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
